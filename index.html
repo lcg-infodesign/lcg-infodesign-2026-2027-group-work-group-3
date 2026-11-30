@@ -21,9 +21,8 @@
 
 
   <header class="topbar">
-    <div class="brand"><span class="brand-symbol">★</span>SATELLITI</div>
+    <div class="brand"><span class="brand-symbol">*</span>SATELLITI</div>
 
-    <!-- Collegamenti alle altre pagine -->
     <nav class="topnav">
       <a href="index.html">HOMEPAGE</a>
       <a href="#">ABOUT</a>
@@ -47,7 +46,6 @@
 
         <div class="visual-head">L’ARCHITETTURA DELLE ORBITE</div>
 
-        <!-- Superficie nella quale sketch.js inserisce il canvas - id "orbitCanvas" -->
         <div class="orbit-surface is-home" id="orbitSurface">
 
           <!-- Legenda delle orbite-->
@@ -93,13 +91,13 @@
       </div>
 
 
-      <!-- Colonna destra, grafici e filtri - panels.js !!NON L'HO COLLEGATO!! -->
+      <!-- Colonna destra, grafici e filtri -->
       <aside class="control-panel" id="Home-panels">
 
         <!-- Contatore dei satelliti visualizzati -->
         <div class="metric-block">
           <span class="panel-kicker">SATELLITI VISUALIZZATI</span>
-          <span class="panel-metric" id="satelliteCount">7000</span>
+          <span class="panel-metric" id="satelliteCount">----</span>
         </div>
 
         <!-- Riquadro unico con i tre filtri -->
@@ -110,7 +108,7 @@
           <div class="panel-box" id="categoryBox">
             <div class="panel-box-head">
               <h3>FILTRA PER CATEGORIA:</h3>
-              <span class="info-icon" id="categoryInfo">i</span>
+              <button class="info-icon" id="categoryInfo" type="button">i</button>
             </div>
 
             <div class="cat-chart" id="categoryChart">
@@ -118,11 +116,11 @@
 
               <div class="cat-row" style="--cat: var(--cat-commerciale); --v: 80.4">
                 <span class="cat-name">Commerciale</span>
-                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">80,4% (6.081)</span></div>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">80,4% (6.080)</span></div>
               </div>
               <div class="cat-row" style="--cat: var(--cat-governativo); --v: 7.4">
                 <span class="cat-name">Governativo</span>
-                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">7,4% (559)</span></div>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">7,4% (550)</span></div>
               </div>
               <div class="cat-row" style="--cat: var(--cat-militare); --v: 6.1">
                 <span class="cat-name">Militare</span>
@@ -137,6 +135,15 @@
                 <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">4,0% (302)</span></div>
               </div>
 
+              <!-- Scala numerica in fondo al grafico: ogni numero è posizionato con --x (in percentuale, 91% = 100) -->
+              <div class="cat-axis">
+                <span style="--x: 0%">0</span>
+                <span style="--x: 18.2%">20</span>
+                <span style="--x: 36.4%">40</span>
+                <span style="--x: 54.6%">60</span>
+                <span style="--x: 72.8%">80</span>
+                <span style="--x: 91%">100</span>
+              </div>
            
             </div>
           </div>
@@ -148,8 +155,9 @@
               <div data-orbit="HEO"><strong>HEO</strong></div>
               <div data-orbit="GEO"><strong>GEO</strong></div>
               <div data-orbit="MEO"><strong>MEO</strong></div>
-              <div data-orbit="LEO" class="is-active"><strong>LEO</strong></div>
-              <div data-orbit="ALL" class="orbit-button-all"><strong>TUTTE</strong></div>
+              <div data-orbit="LEO"><strong>LEO</strong></div>
+              <!--Pulsante attivo di default: classe is-active  -->
+              <div data-orbit="ALL" class="orbit-button-all is-active"><strong>TUTTE</strong></div>
             </div>
           </div>
 
@@ -158,7 +166,7 @@
             <h3>FILTRA PER AREA GEOGRAFICA:</h3>
             <div class="geo-body">
 
-              <!--  panels.js disegna la torta, ORA SEGNAPOSTO-->
+              <!--  la torta è ancora un SEGNAPOSTO (da disegnare in sketch.js) -->
               <div class="geo-chart" id="geoChart">
                 <div class="geo-pie-placeholder"></div>
                 <div class="geo-tooltip" id="geoTooltip" hidden>MULTINAZIONALI<br>1,4% - 107 satelliti</div>
@@ -166,12 +174,12 @@
 
               <!-- Elenco delle aree: il colore del pallino (--dot) è lo stesso della fetta -->
               <div class="country-list" id="countryList">
-                <div><i style="--dot: #333"></i><span>USA</span></div>
-                <div><i style="--dot: #555"></i><span>EUROPA</span></div>
-                <div><i style="--dot: #777"></i><span>CINA</span></div>
-                <div><i style="--dot: #9a9a9a"></i><span>RUSSIA</span></div>
-                <div><i style="--dot: #bdbdbd"></i><span>MULTINAZIONALI</span></div>
-                <div><i style="--dot: #666"></i><span>ALTRO</span></div>
+                <div><i style="--dot: var(--area-usa)"></i><span>USA</span></div>
+                <div><i style="--dot: var(--area-europa)"></i><span>EUROPA</span></div>
+                <div><i style="--dot: var(--area-cina)"></i><span>CINA</span></div>
+                <div><i style="--dot: var(--area-russia)"></i><span>RUSSIA</span></div>
+                <div><i style="--dot: var(--area-multinazionali)"></i><span>MULTINAZIONALI</span></div>
+                <div><i style="--dot: var(--area-altro)"></i><span>ALTRO</span></div>
               </div>
             </div>
           </div>
@@ -182,23 +190,24 @@
 
 
     <!-- ==================================================
-         TIMELINE --- DA IMPLEMENTARE IN JS
+         TIMELINE 
          ================================================== -->
     <section class="timeline">
 
       <div class="range-wrap">
         <!-- --progress è la parte colorata di giallo (100% = anno 2023) -->
-        <input type="range" id="yearSlider" min="1970" max="2023" step="1" value="2023" style="--progress: 100%">
+        <input type="range" id="yearSlider" min="1974" max="2023" step="1" value="2023" style="--progress: 100%">
 
-        <!-- Anni di riferimento: --tick è la posizione in percentuale (anno - 1970) / 53 -->
+                <!-- Anni di riferimento: --tick è la posizione in percentuale (anno - 1974) / 49 -->
         <div class="year-ticks">
-          <span style="--tick: 0%">1970</span>
-          <span style="--tick: 18.87%">1980</span>
-          <span style="--tick: 37.74%">1990</span>
-          <span style="--tick: 56.6%">2000</span>
-          <span style="--tick: 75.47%">2010</span>
-          <span style="--tick: 94.34%">2020</span>
-          <span style="--tick: 100%">2023</span>
+          <span style="--tick: 0%">1974</span>
+          <span style="--tick: 12.24%">1980</span>
+          <span style="--tick: 32.65%">1990</span>
+          <span style="--tick: 53.06%">2000</span>
+          <span style="--tick: 73.47%">2010</span>
+          <span style="--tick: 93.88%">2020</span>
+          <!-- Anno selezionato: sketch.js lo sposta sotto il pallino e ne aggiorna il numero -->
+          <span class="year-current" id="yearCurrent" style="--tick: 100%">2023</span>
         </div>
       </div>
 

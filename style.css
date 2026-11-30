@@ -1,4 +1,4 @@
-/* Foglio di stile di SATELLITI: colori, font, layout, timeline e schede. */
+/* Le media queries sono "HOME IN UNA SINGOLA SCHERMATA" e larghezza minima di 520px */
 
 
 
@@ -22,17 +22,26 @@
 }
 
 /* ==================================================
-   COLORI E IMPOSTAZIONI GENERALI
+   COLORI E IMPOSTAZIONI GENERALI - forse da cambiare
    ================================================== */
 
 :root {
-  --sfondo: #090e0f; /* il nome della variabile è stato cambiato, ricontrollare e cambiare tutto in --sfondo */
-  --panel: #070d12;
-  --surface: #0b1314;
-  --ink: #e2e9e8;
-  --line: #59625f;
-  --soft-line: #263233;
-  --yellow: #e9ed49;
+  --sfondo: #050a0a;  /* sfondo della pagina */
+  --panel: #0a0c11; /* fondo di riquadri e pannelli laterali */
+  --surface: #0a0c11; /* fondo della superficie che contiene il canvas */
+  --ink: #e2e9e8; /* colore del testo principale */
+  --line: #585d5c;  /* bordi e linee principali */
+  --line-chiara: #a8aaab; /* linea chiara a sinistra del contatore */
+  --soft-line: #263233; /* linee sottili (griglia del grafico) */
+  --yellow: #f6e94f;  /* colore di evidenza (selezioni, anno, legenda) */
+
+  /* Colori delle categorie  */
+  --cat-commerciale: #7efb4f;
+  --cat-governativo: #1435f3;
+  --cat-militare: #e93382;
+  --cat-civile: #793bdd;
+  --cat-altro: #75fafb;
+
   --mono: "IBM Plex Mono Locale", "IBM Plex Mono", monospace;
   --display: "Array Locale", "Array", Arial, sans-serif;
 }
@@ -60,7 +69,9 @@ body {
   display: none !important;
 }
 
-/* BARRA SUPERIORE */
+/* ==================================================
+   BARRA SUPERIORE 
+   ================================================== */
 
 .topbar {
   height: 56px;
@@ -83,6 +94,7 @@ body {
   margin-right: 8px;
 }
 
+/* Link a destra: HOMEPAGE, ABOUT, TEAM. */
 .topnav {
   display: flex;
   gap: 44px;
@@ -108,7 +120,7 @@ body {
   padding: 20px 16px 18px;
 }
 
-/* Visualizzazione larga a sinistra e pannello informativo a destra. */
+/* Visualizzazione larga a sinistra e pannello informativo a destra */
 .visual {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 246px;
@@ -120,6 +132,7 @@ body {
   min-width: 0;
 }
 
+/* L'ARCHITETTURA DELLE ORBITE" */
 .visual-head {
   height: 40px;
   display: flex;
@@ -132,15 +145,20 @@ body {
   letter-spacing: .045em;
 }
 
-/* Superficie che contiene il canvas */
+/* contenitore del canvas: fondo scuro con  griglia  */
 .orbit-surface {
   position: relative;
   height: min(540px, 51vh);
   min-height: 360px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
+
 
 #orbitCanvas { /* Il canvas riempie tutta la superficie che lo contiene. */
   position: absolute;
@@ -151,24 +169,52 @@ body {
   display: block;
 }
 
-/* Note fisse ai bordi della superficie  in alto a destra */
-.surface-note {
+/* Legenda delle orbite in alto a destrae dentro la superficie */
+.orbit-legend {
   position: absolute;
   z-index: 3;
-  top: 12px;
-  font-size: 10px;
-  color: #bbc6c3; /* colore grigio chiaro, non --ink */
-  letter-spacing: .04em; /* Spaziatura  più ampia per rendere il testo più leggibile. */
-}
-
-.surface-note-sides {
+  top: 24px;
   right: 24px;
+  width: 232px;
+  display: grid;
+  gap: 10px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #d2ddda;
+  pointer-events: none;
 }
 
+.orbit-legend > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+}
+
+/* Sigla dell'orbita  */
+.orbit-legend b {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+/* Striscia sotto la superficie con note */
+.visual-foot {
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
 
 
 /* ==================================================
-   PANNELLO LATERALE E STATISTICHE
+   PANNELLO LATERALE 
    ================================================== */
 
 .control-panel {
@@ -176,9 +222,8 @@ body {
   gap: 18px;
 }
 
-.metric-block {
-  border-left: 1px solid var(--line);
-  padding-left: 18px;
+/* Contatore "SATELLITI VISUALIZZATI"  */
+.metric-block { /* Non so se mettere il riquadro anche qui        !!PER GIADA!!  */
   min-height: 72px;
 }
 
@@ -198,18 +243,46 @@ body {
   letter-spacing: -.035em;
 }
 
-.panel-box {
+/* Un unico riquadro che contiene i tre filtri, divisi da linee sottili. */
+.panel-stack {
   border: 1px solid var(--line);
-  background: rgba(5, 10, 16, .72);
+  background: var(--panel);
+}
+
+.panel-box {
+  border-top: 1px solid var(--line);
   padding: 14px 16px 16px;
 }
+
+
 
 .panel-box h3 {
   margin: 0 0 12px;
   font-size: 12px;
   letter-spacing: .08em;
-  color: #d2dbd8;
+  color: var(--ink);
   font-weight: 400;
+}
+
+/* Titolo del riquadro con l'icona informativa a destra. Io farei solo un cerchio grigio intorno lla i*/
+.panel-box-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.info-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 3px 50%;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .legend-list, .country-list {
@@ -223,7 +296,7 @@ body {
   grid-template-columns: auto 1fr auto;
   gap: 9px;
   align-items: center;
-  color: #c7d1ce;
+  color: var(--ink);
   font-size: 11px;
 }
 
@@ -238,14 +311,89 @@ body {
 
 .panel-legend b {
   font-weight: 400;
-  color: #aab8b4;
+  color:var(--ink);
 }
 
 
+/* ==================================================
+  FILTRA PER CATEGORIA
+   ================================================== */
+
+.cat-chart {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+/* Linee verticali */
+.cat-grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 22px;
+  width: 91%;
+  background: linear-gradient(to right, var(--soft-line) 1px, transparent 1px) 0 0 / 20% 100% repeat-x;
+  border-right: 1px solid var(--soft-line);
+  pointer-events: none;
+}
+
+/* Una riga per categoria: la variabile --cat è il colore, --v la percentuale (0-100). */
+.cat-row {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+.cat-name {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 9px;
+  color: var(--cat);
+}
+
+.cat-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-bar {
+  flex: none;
+  height: 12px;
+  min-width: 4px;
+  width: calc(var(--v) * 0.91%);
+  background: var(--cat);
+}
+
+.cat-value {
+  font-size: 9px;
+  color:var(--ink);
+  white-space: nowrap;
+}
+
+/* Numeri  sotto il grafico. */
+.cat-axis {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 91%;
+  height: 14px;
+  font-size: 9px;
+  color:var(--ink);
+}
+
+.cat-axis > span {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+}
+
+.cat-axis > span:first-child {
+  transform: none;
+}
 
 
 /* ==================================================
-   PULSANTI DI SELEZIONE DELLE ORBITE
+   PULSANTI DELLE ORBITE
    ================================================== */
 
 .orbit-button-grid {
@@ -268,11 +416,18 @@ body {
   outline-offset: 4px;
 }
 
+.orbit-button-grid > div  {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
 /* Hover, focus e selezione attiva hanno la stessa grafica */
 .orbit-button-grid > div:hover,
 .orbit-button-grid > div:focus-visible,
 .orbit-button-grid > div.is-active {
-    color: var(--sfondo);
+  color: var(--sfondo);
   background: var(--yellow);
   border-color: var(--yellow);
 }
@@ -282,7 +437,61 @@ body {
 }
 
 .orbit-button-all {
-  min-width: 74px !important;
+  min-width: 74px;
+}
+
+
+/* ==================================================
+   AREA GEOGRAFICA: TORTA E ELENCO DEI PAESI
+   ================================================== */
+
+/* Torta a sinistra ed elenco a destra. */
+.geo-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Spazio in cui panels.js disegna la torta. */
+.geo-chart {
+  position: relative;
+  width: 110px;
+  height: 110px;
+}
+
+/* Torta segnaposto (solo CSS): verrà sostituita dal disegno di panels.js. */
+.geo-pie-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid #8d9794;
+  background: conic-gradient(
+    #333 0 248deg,
+    #555 248deg 296deg,
+    #777 296deg 325deg,
+    #9a9a9a 325deg 343deg,
+    #666 343deg 354deg,
+    #bdbdbd 354deg 360deg
+  );
+}
+
+/* Etichetta gialla che compare sopra la torta. */
+.geo-tooltip {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 52%;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: #0a0c11;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Elenco dei paesi e indicatore del paese evidenziato */
@@ -298,11 +507,13 @@ body {
   color: #c6d1ce;
 }
 
+/* Il colore del pallino arriva dalla variabile --dot (stesso colore della fetta). */
 .country-list i {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1px solid #b8c3c0;
+  background: var(--dot, transparent);
+  border: 1px solid var(--dot, #b8c3c0);
   display: inline-block;
 }
 
@@ -317,18 +528,24 @@ body {
   color: #a4b2ae;
 }
 
+
 /* ==================================================
    TIMELINE E RIPRODUZIONE
    ================================================== */
 
+/* Slider a sinistra e pulsante PLAY a destra. */
 .timeline {
   margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 56px;
+  align-items: start;
 }
 
 .timeline-top {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 6px;
+  margin-bottom: 0;
 }
 
 .timeline-actions {
@@ -344,12 +561,22 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  border: 2px solid #7a8482;
+  border: 2px solid #d6d9da;
   background: transparent;
   color: var(--ink);
-  font-family: var(--display);
+  font-family: var(--mono);
   font-size: 15px;
-  letter-spacing: .04em;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+/* Triangolo del pulsante PLAY disegnato solo con i bordi. */
+.play-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 14px;
+  border-color: transparent transparent transparent currentColor;
 }
 
 .play-button:hover,
@@ -375,12 +602,14 @@ body {
   padding-top: 8px;
 }
 
-/* Slider annuale principale, con lo stile personalizzato del cursore. */
+/* Slider */
 #yearSlider {
   -webkit-appearance: none;
   appearance: none;
+  display: block;
   width: 100%;
   height: 2px;
+  margin: 0;
   /* Gradiente: giallo fino all'anno selezionato (--progress, impostata dal JS), grigio dopo. */
   background: linear-gradient(
     to right,
@@ -388,25 +617,31 @@ body {
     var(--line) var(--progress, 0%)
   );
   border-radius: 0;
+  cursor: pointer;
 }
 
+/* Cursore: anello giallo con un punto al centro. */
 #yearSlider::-webkit-slider-thumb {
-  width: 14px;
-  height: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--bg);
+  background: radial-gradient(circle, var(--yellow) 0 3px, var(--sfondo) 4px);
   border: 2px solid var(--yellow);
 }
 
 #yearSlider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--bg);
+  background: radial-gradient(circle, var(--yellow) 0 3px, var(--sfondo) 4px);
   border: 2px solid var(--yellow);
 }
 
-/* Tacche e anni di riferimento sotto la timeline. */
+
+
+/* Tacche e anni  */
 .year-ticks {
   position: relative;
   height: 20px;
@@ -449,9 +684,12 @@ body {
 }
 
 
+
+
 /* ==================================================
    STATI DELLA VISUALIZZAZIONE DELLE ORBITE
    ================================================== */
+
 
 /* Contenitore dei controlli che compaiono nella vista zoom. */
 .orbit-interaction {
@@ -467,6 +705,7 @@ body {
 }
 
 .orbit-back {
+  pointer-events: auto;
   border: 0;
   padding: 0;
   background: transparent;
@@ -562,6 +801,32 @@ body {
   color: #7e9290;
   font-size: 9px;
 }
+
+
+/* ==================================================
+    TOOLTIP E SCHEDA SATELLITE
+   ================================================== */
+/* Tooltip del satellite */
+.orbit-tooltip {
+  z-index: 6;
+  position: absolute;
+  pointer-events: none;
+  padding: 8px 10px;
+  max-width: 230px;
+  border: 1px solid #485d59;
+  background: rgba(9, 14, 15, .96);
+  color: var(--ink);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.orbit-tooltip span {
+  display: block;
+  margin-top: 5px;
+  color: #9cacaa;
+  font-size: 9px;
+}
+
 
 
 /* ==================================================
@@ -699,7 +964,7 @@ body {
   }
 
   .orbit-button-all {
-    min-width: 64px !important;
+    min-width: 64px;
   }
 
   .country-list {
@@ -851,15 +1116,6 @@ body {
   }
 }
 
-/* Su schermi molto stretti la pagina può scorrere verticalmente come layout mobile. */
-@media (max-width: 760px) {
-  html,
-  body {
-    height: auto;
-    overflow: auto;
-  }
-}
-
 /* Evita sovrapposizioni tra slider verticale, testo guida e note in basso. */
 @media (min-width: 761px) {
   .orbit-surface.is-zoom .orbit-interaction {
@@ -885,12 +1141,7 @@ body {
   }
 }
 
-/* Quando si apre la pagina del satellite, html e body possono scorrere e non hanno altezza fissa. */
-html.is-detail-page,
-html.is-detail-page body {
-  overflow: auto;
-  height: auto;
-}
+
 
 /* Voci del menu paesi: cliccabili, con evidenza gialla al passaggio del puntatore. */
 .country-list > div {
@@ -903,7 +1154,7 @@ html.is-detail-page body {
 }
 
 /* Controlli dell'orbita: la scritta e la barra di scorrimento vanno in alto a destra,
-   sotto la nota "1 PUNTO = 1 SATELLITE". Il pulsante indietro e il nome dell'orbita restano a sinistra. */
+   sotto la legenda delle orbite. Il pulsante indietro e il nome dell'orbita restano a sinistra. */
 .orbit-interaction {
   top: 0;
   left: 0;
