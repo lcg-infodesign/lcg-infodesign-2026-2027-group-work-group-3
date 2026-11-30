@@ -26,7 +26,7 @@
    ================================================== */
 
 :root {
-  --bg: #090e0f;
+  --sfondo: #090e0f; /* il nome della variabile è stato cambiato, ricontrollare e cambiare tutto in --sfondo */
   --panel: #070d12;
   --surface: #0b1314;
   --ink: #e2e9e8;
@@ -37,33 +37,22 @@
   --display: "Array Locale", "Array", Arial, sans-serif;
 }
 
-/* Il box-sizing include bordi e padding nelle dimensioni dichiarate. */
 * {
   box-sizing: border-box;
 }
 
 html {
   min-height: 100%;
-  background: var(--bg);
+  background: var(--sfondo);
 }
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 520px;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--sfondo);
   font-family: var(--mono);
   font-size: 12px;
-}
-
-/* I controlli utilizzano lo stesso carattere del resto dell'interfaccia. */
-button,
-input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
 }
 
 /* Gli elementi con hidden devono rimanere completamente nascosti. */
@@ -104,14 +93,10 @@ button {
   font-size: 10px;
   letter-spacing: .04em;
 }
-.topnav a:hover,
-.topnav a:focus-visible {
+.topnav a:hover {
   color: var(--yellow);
 }
-.topnav a:focus-visible {
-  outline: 1px solid var(--yellow);
-  outline-offset: 5px;
-}
+
 
 /* ==================================================
    STRUTTURA PRINCIPALE
@@ -166,23 +151,14 @@ button {
   display: block;
 }
 
-/* Leggera ombreggiatura sopra il canvas, senza intercettare i puntatori. */
-.orbit-surface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0,0,0,.04), rgba(0,0,0,.09));
-}
-
-/* Note fisse ai bordi della superficie (ora in alto a destra). */
+/* Note fisse ai bordi della superficie  in alto a destra */
 .surface-note {
   position: absolute;
   z-index: 3;
   top: 12px;
   font-size: 10px;
-  color: #bbc6c3;
-  letter-spacing: .04em;
+  color: #bbc6c3; /* colore grigio chiaro, non --ink */
+  letter-spacing: .04em; /* Spaziatura  più ampia per rendere il testo più leggibile. */
 }
 
 .surface-note-sides {
@@ -292,23 +268,11 @@ button {
   outline-offset: 4px;
 }
 
-.orbit-button-grid > div strong {
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: .03em;
-}
-
 /* Hover, focus e selezione attiva hanno la stessa grafica */
-.orbit-button-grid > div:hover strong,
-.orbit-button-grid > div:focus-visible strong,
-.orbit-button-grid > div.is-active strong {
-  color: var(--bg);
-}
-
 .orbit-button-grid > div:hover,
 .orbit-button-grid > div:focus-visible,
 .orbit-button-grid > div.is-active {
+    color: var(--sfondo);
   background: var(--yellow);
   border-color: var(--yellow);
 }
@@ -427,8 +391,6 @@ button {
 }
 
 #yearSlider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -442,12 +404,6 @@ button {
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--yellow);
-}
-
-/* In Firefox la traccia resta trasparente, così si vede il gradiente dell'input. */
-#yearSlider::-moz-range-track {
-  height: 2px;
-  background: transparent;
 }
 
 /* Tacche e anni di riferimento sotto la timeline. */
@@ -497,23 +453,6 @@ button {
    STATI DELLA VISUALIZZAZIONE DELLE ORBITE
    ================================================== */
 
-.orbit-surface.is-home #orbitCanvas {
-  cursor: pointer;
-}
-
-.orbit-surface.is-zoom #orbitCanvas {
-  cursor: grab;
-  touch-action: none;
-}
-
-.orbit-surface.is-zoom.is-dragging #orbitCanvas {
-  cursor: grabbing;
-}
-
-.orbit-surface.is-detail #orbitCanvas {
-  cursor: default;
-}
-
 /* Contenitore dei controlli che compaiono nella vista zoom. */
 .orbit-interaction {
   position: absolute;
@@ -528,7 +467,6 @@ button {
 }
 
 .orbit-back {
-  pointer-events: auto;
   border: 0;
   padding: 0;
   background: transparent;
@@ -624,93 +562,6 @@ button {
   color: #7e9290;
   font-size: 9px;
 }
-
-
-/* ==================================================
-    TOOLTIP E SCHEDA SATELLITE
-   ================================================== */
-/* Tooltip del satellite, posizionato dal JavaScript in base al puntatore. */
-.orbit-tooltip {
-  z-index: 6;
-  position: absolute;
-  pointer-events: none;
-  padding: 8px 10px;
-  max-width: 230px;
-  border: 1px solid #485d59;
-  background: rgba(9, 14, 15, .96);
-  color: var(--ink);
-  font-size: 10px;
-  overflow-wrap: anywhere;
-}
-
-.orbit-tooltip span {
-  display: block;
-  margin-top: 5px;
-  color: #9cacaa;
-  font-size: 9px;
-}
-
-/* Pagina a tutta larghezza del singolo satellite (non più un pannello sopra il canvas). */
-.satellite-page {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 28px 48px;
-}
-
-.satellite-eyebrow {
-  color: var(--yellow);
-  font-size: 10px;
-  margin: 30px 0 12px;
-  letter-spacing: .04em;
-}
-
-.satellite-page h2 {
-  margin: 0 0 12px;
-  font: 600 clamp(25px, 3.4vw, 56px)/1.06 var(--display);
-  letter-spacing: -.025em;
-  overflow-wrap: anywhere;
-}
-
-.satellite-meta {
-  margin: 0 0 22px;
-  color: #91a5a0;
-  font-size: 10px;
-}
-
-.satellite-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
-  gap: 16px 25px;
-}
-
-.satellite-fields > div {
-  padding-top: 10px;
-  border-top: 1px solid #304340;
-  min-width: 0;
-}
-
-.satellite-fields dt {
-  color: #7e938e;
-  font-size: 9px;
-  margin-bottom: 5px;
-}
-
-.satellite-fields dd {
-  margin: 0;
-  color: #d8e4df;
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-
-.satellite-draft-note {
-  color: #768c86;
-  font-size: 9px;
-  line-height: 1.6;
-  margin: 22px 0 0;
-}
-
 
 
 /* ==================================================
