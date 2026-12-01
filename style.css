@@ -1,10 +1,6 @@
 /* Le media queries sono "HOME IN UNA SINGOLA SCHERMATA" e larghezza minima di 520px */
 
-
-
-
 /* FONT LOCALI */
-
 /* Font usato per titoli, numeri grandi e pulsanti. */
 @font-face {
   font-family: "Array Locale";
@@ -41,6 +37,17 @@
   --cat-militare: #e93382;
   --cat-civile: #793bdd;
   --cat-altro: #75fafb;
+
+  /* Griglia di sfondo del canvas */
+  --griglia: rgba(255, 255, 255, .04);
+
+  /* Colori delle aree geografiche (torta segnaposto e pallini dell'elenco) */
+  --area-usa: #333;
+  --area-europa: #555;
+  --area-cina: #777;
+  --area-russia: #9a9a9a;
+  --area-altro: #666;
+  --area-multinazionali: #bdbdbd;
 
   --mono: "IBM Plex Mono Locale", "IBM Plex Mono", monospace;
   --display: "Array Locale", "Array", Arial, sans-serif;
@@ -100,7 +107,7 @@ body {
   gap: 44px;
 }
 .topnav a {
-  color: #cbd5d2;
+  color: var(--ink);
   text-decoration: none;
   font-size: 10px;
   letter-spacing: .04em;
@@ -132,7 +139,7 @@ body {
   min-width: 0;
 }
 
-/* L'ARCHITETTURA DELLE ORBITE" */
+/* L'ARCHITETTURA DELLE ORBITE */
 .visual-head {
   height: 40px;
   display: flex;
@@ -140,12 +147,12 @@ body {
   padding: 0 24px;
   border: 1px solid var(--line);
   border-bottom: 0;
-  color: #d2ddda;
+  color: var(--ink);
   font-size: 12px;
   letter-spacing: .045em;
 }
 
-/* contenitore del canvas: fondo scuro con  griglia  */
+/* contenitore del canvas */
 .orbit-surface {
   position: relative;
   height: min(540px, 51vh);
@@ -154,8 +161,8 @@ body {
   border: 1px solid var(--line);
   background-color: var(--surface);
   background-image:
-    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    linear-gradient(var(--griglia) 1px, transparent 1px),
+    linear-gradient(90deg, var(--griglia) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -169,18 +176,18 @@ body {
   display: block;
 }
 
-/* Legenda delle orbite in alto a destrae dentro la superficie */
+/* Legenda delle orbite  */
 .orbit-legend {
   position: absolute;
   z-index: 3;
   top: 24px;
   right: 24px;
-  width: 232px;
+  width: max-content;
   display: grid;
   gap: 10px;
   font-size: 10px;
   line-height: 1.25;
-  color: #d2ddda;
+  color: var(--ink);
   pointer-events: none;
 }
 
@@ -196,7 +203,7 @@ body {
   font-weight: 600;
 }
 
-/* Striscia sotto la superficie con note */
+/* Striscia con note */
 .visual-foot {
   height: 40px;
   flex: 0 0 40px;
@@ -229,7 +236,7 @@ body {
 
 .panel-kicker {
   display: block;
-  color: #d0d9d7;
+  color: var(--ink);
   font-size: 13px;
   letter-spacing: .04em;
   margin: 4px 0 4px;
@@ -275,14 +282,26 @@ body {
 .info-icon {
   width: 20px;
   height: 20px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--ink);
-  border-radius: 50% 50% 3px 50%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft-line);
+  color: var(--ink);
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
+  cursor: pointer;
+}
+
+/* Hover e focus: stessa grafica dei pulsanti delle orbite (giallo con "i" scura) */
+.info-icon:hover,
+.info-icon:focus-visible {
+  background: var(--yellow);
+  color: var(--sfondo);
 }
 
 .legend-list, .country-list {
@@ -329,14 +348,14 @@ body {
   position: absolute;
   left: 0;
   top: 0;
-  bottom: 22px;
-  width: 91%;
+  bottom: 15px;
+   width: 80%; 
   background: linear-gradient(to right, var(--soft-line) 1px, transparent 1px) 0 0 / 20% 100% repeat-x;
   border-right: 1px solid var(--soft-line);
   pointer-events: none;
 }
 
-/* Una riga per categoria: la variabile --cat è il colore, --v la percentuale (0-100). */
+/* Una riga per categoria: la variabile --cat è il colore, --v la percentuale */
 .cat-row {
   position: relative;
   z-index: 1;
@@ -360,7 +379,7 @@ body {
   flex: none;
   height: 12px;
   min-width: 4px;
-  width: calc(var(--v) * 0.91%);
+  width: calc(var(--v) * 0.80%);
   background: var(--cat);
 }
 
@@ -375,20 +394,16 @@ body {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 91%;
+  width: 89%;
   height: 14px;
   font-size: 9px;
-  color:var(--ink);
+  color: var(--line);
 }
 
 .cat-axis > span {
   position: absolute;
   left: var(--x);
   transform: translateX(-50%);
-}
-
-.cat-axis > span:first-child {
-  transform: none;
 }
 
 
@@ -398,7 +413,7 @@ body {
 
 .orbit-button-grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /*tutti i pulsanti delle orbite sulla stessa riga*/
   gap: 10px 8px;
   pointer-events: auto;
 }
@@ -410,13 +425,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #6b7472;
+  border: 1px solid var(--line);
   background: transparent;
   cursor: pointer;
   outline-offset: 4px;
-}
-
-.orbit-button-grid > div  {
   font-family: var(--display);
   font-size: 15px;
   font-weight: 600;
@@ -454,26 +466,26 @@ body {
   align-items: center;
 }
 
-/* Spazio in cui panels.js disegna la torta. */
+/* Spazio in cui sketch.js disegnerà la torta. */
 .geo-chart {
   position: relative;
   width: 110px;
   height: 110px;
 }
 
-/* Torta segnaposto (solo CSS): verrà sostituita dal disegno di panels.js. */
+/* Torta  */
 .geo-pie-placeholder {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1px solid #8d9794;
+  border: 1px solid var(--line-chiara);
   background: conic-gradient(
-    #333 0 248deg,
-    #555 248deg 296deg,
-    #777 296deg 325deg,
-    #9a9a9a 325deg 343deg,
-    #666 343deg 354deg,
-    #bdbdbd 354deg 360deg
+    var(--area-usa) 0 248deg,
+    var(--area-europa) 248deg 296deg,
+    var(--area-cina) 296deg 325deg,
+    var(--area-russia) 325deg 343deg,
+    var(--area-altro) 343deg 354deg,
+    var(--area-multinazionali) 354deg 360deg
   );
 }
 
@@ -486,7 +498,7 @@ body {
   padding: 7px 9px;
   border-radius: 6px;
   background: var(--yellow);
-  color: #0a0c11;
+  color: var(--sfondo);
   font-size: 8px;
   font-weight: 700;
   line-height: 1.4;
@@ -504,7 +516,7 @@ body {
   grid-template-columns: 14px 1fr auto;
   gap: 10px;
   font-size: 10px;
-  color: #c6d1ce;
+  color: var(--ink);
 }
 
 /* Il colore del pallino arriva dalla variabile --dot (stesso colore della fetta). */
@@ -513,7 +525,7 @@ body {
   height: 14px;
   border-radius: 50%;
   background: var(--dot, transparent);
-  border: 1px solid var(--dot, #b8c3c0);
+  border: 1px solid var(--dot, var(--line-chiara));
   display: inline-block;
 }
 
@@ -525,7 +537,7 @@ body {
 .country-list em {
   justify-self: end;
   font-style: normal;
-  color: #a4b2ae;
+  color: var(--ink);
 }
 
 
@@ -561,7 +573,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  border: 2px solid #d6d9da;
+  border: 2px solid var(--ink);
   background: transparent;
   color: var(--ink);
   font-family: var(--mono);
@@ -609,7 +621,8 @@ body {
   display: block;
   width: 100%;
   height: 2px;
-  margin: 0;
+  margin: 0 8px;            /* la barra inizia a 8px dal bordo, dove c'è la tacca del 1974 */
+  width: calc(100% - 16px); /* la barra finisce a 8px dal bordo destro, dove c'è la tacca del 2023 */
   /* Gradiente: giallo fino all'anno selezionato (--progress, impostata dal JS), grigio dopo. */
   background: linear-gradient(
     to right,
@@ -629,6 +642,7 @@ body {
   border-radius: 50%;
   background: radial-gradient(circle, var(--yellow) 0 3px, var(--sfondo) 4px);
   border: 2px solid var(--yellow);
+  box-sizing: border-box; /* il bordo è incluso nei 16px, così il centro del cursore è a 8px dal bordo */
 }
 
 #yearSlider::-moz-range-thumb {
@@ -645,8 +659,8 @@ body {
 .year-ticks {
   position: relative;
   height: 20px;
-  margin-top: 8px;
-  color: #d4dddd;
+  margin: 24px 8px 0;
+  color: var(--ink);
   font-size: 12px;
 }
 
@@ -672,7 +686,7 @@ body {
   left: 50%;
   width: 1px;
   height: 7px;
-  background: #8d9794;
+  background: var(--line-chiara);
 }
 
 .year-ticks > span:first-child::before {
@@ -709,7 +723,7 @@ body {
   border: 0;
   padding: 0;
   background: transparent;
-  color: #c8d4d1;
+  color: var(--ink);
   font-size: 10px;
   letter-spacing: .05em;
 }
@@ -735,7 +749,7 @@ body {
 .orbit-active-label span {
   display: block;
   margin-top: 8px;
-  color: #a7b5b1;
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: .03em;
@@ -748,7 +762,7 @@ body {
   flex-direction: column;
   gap: 11px;
   align-items: flex-start;
-  color: #b3c3bf;
+  color: var(--ink);
   font-size: 9px;
 }
 
@@ -775,7 +789,7 @@ body {
   direction: rtl;
   cursor: grab;
   accent-color: var(--yellow);
-  background: #41534e;
+  background: var(--line);
 }
 
 #orbitSlider:active {
@@ -789,16 +803,16 @@ body {
   transform: translateY(-50%);
   color: var(--yellow);
   pointer-events: none;
-  filter: drop-shadow(0 0 6px #0b1314);
+  filter: drop-shadow(0 0 6px var(--sfondo));
 }
 
 .orbit-scroll-hint {
   line-height: 1.7;
-  color: #a1b2ae;
+  color: var(--ink);
 }
 
 .orbit-scroll-progress {
-  color: #7e9290;
+  color: var(--ink);
   font-size: 9px;
 }
 
@@ -813,8 +827,8 @@ body {
   pointer-events: none;
   padding: 8px 10px;
   max-width: 230px;
-  border: 1px solid #485d59;
-  background: rgba(9, 14, 15, .96);
+  border: 1px solid var(--line);
+  background: var(--panel);
   color: var(--ink);
   font-size: 10px;
   overflow-wrap: anywhere;
@@ -823,10 +837,77 @@ body {
 .orbit-tooltip span {
   display: block;
   margin-top: 5px;
-  color: #9cacaa;
+  color: var(--ink);
   font-size: 9px;
 }
 
+
+
+/* ==================================================
+   NUOVE CLASSI
+   Regole aggiunte per timeline, pannello laterale e pagina di dettaglio.
+   Non contengono colori nuovi: usano solo le variabili di :root.
+   ================================================== */
+
+/* Anno selezionato nella timeline: è l'ultimo numero e il JS lo sposta sotto il cursore. */
+.year-ticks > span.year-current {
+  color: var(--yellow);
+  transform: translateX(-50%);
+}
+
+.year-ticks > span.year-current::before {
+  display: none;
+}
+
+/* Anno di riferimento nascosto quando il cursore gli passa vicino */
+.year-ticks > span.is-hidden {
+  visibility: hidden;
+}
+
+/* Pulsante PLAY in riproduzione: il triangolo diventa il simbolo di pausa (due barre) */
+.play-button.is-playing .play-icon {
+  width: 14px;
+  height: 16px;
+  border-width: 0 4px;
+  border-color: currentColor;
+}
+
+/* Il pannello laterale arriva fino al bordo inferiore del canvas: il riquadro dei filtri occupa lo spazio libero.
+   Il selettore con .visual è più specifico della regola nelle media queries, che resta com'è. */
+.visual .control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+}
+
+.visual .panel-stack {
+  flex: 1 1 auto; /* il contenitore dei filtri occupa tutto lo spazio rimasto in basso nella colonna */
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Ogni riquadro del pannello destro: stessa altezza e contenuto centrato in verticale. */
+.visual .panel-stack > .panel-box {
+  flex: 1 1 0;             /* i tre riquadri si dividono in parti uguali lo spazio disponibile in altezza */
+  display: flex;           /* il contenuto del riquadro diventa una colonna */
+  flex-direction: column;  /* titolo e grafico si dispongono uno sotto l'altro */
+  justify-content: center; /* il contenuto va al centro del riquadro in verticale */
+}
+
+/* Il conteggio dei satelliti prende tutto lo spazio libero sopra i filtri, centrato in verticale. */
+.visual .metric-block {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Canvas della pagina di dettaglio: al centro, sotto la barra superiore */
+.detail-canvas {
+  display: block;
+  flex: none;
+  margin: 0 auto;
+}
 
 
 /* ==================================================
@@ -861,12 +942,16 @@ body {
     grid-template-rows: minmax(0, 1fr) max-content;
     row-gap: 9px;
     padding: 12px 16px 10px;
+    --panel-w: clamp(290px, 20vw, 300px); /* larghezza della colonna destra, usata anche dalla timeline */
+    grid-template-columns: minmax(0, 1fr) var(--panel-w); /* colonna sinistra flessibile, colonna destra di larghezza fissa */
+    column-gap: 12px; /* stesso spazio che c'era tra le due colonne */
   }
 
   .visual {
     height: 100%;
     min-height: 0;
-    grid-template-columns: minmax(0, 1fr) clamp(172px, 16vw, 214px);
+    /* Colonna destra più larga: la barra e il valore restano sulla stessa riga */
+    display: contents; /* i figli di .visual entrano direttamente nella griglia di .layout */
     gap: 12px;
     align-items: stretch;
   }
@@ -876,6 +961,8 @@ body {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    grid-column: 1; /* riquadro principale nella colonna sinistra */
+    grid-row: 1;    /* prima riga */
   }
 
   .visual-head {
@@ -901,6 +988,8 @@ body {
     grid-template-rows: auto auto auto auto;
     align-content: start;
     gap: 7px;
+    grid-column: 2;       /* colonna destra */
+    grid-row: 1 / span 2; /* occupa la riga del grafico e quella della timeline */
   }
 
   .metric-block {
@@ -915,7 +1004,7 @@ body {
   }
 
   .panel-metric {
-    font-size: clamp(38px, 3.4vw, 60px);
+    font-size: clamp(56px, 8vw, 120px); /* conteggio dei satelliti più grande, riempie lo spazio sopra i filtri */
     line-height: .9;
   }
 
@@ -983,10 +1072,18 @@ body {
     height: 11px;
   }
 
+    /* Torta più grande */
+  .geo-chart {
+    width: clamp(120px, 15vw, 150px); /* larghezza della torta, cresce con la finestra */
+    height: clamp(120px, 15vw, 150px); /* stessa altezza, così resta un cerchio */
+  }
+
   /* Timeline mantenuta nella schermata desktop anche con pannello compatto. */
   .timeline {
     margin: 0;
     min-height: 0;
+    grid-column: 1; /* timeline solo sotto il riquadro principale, quindi termina dove finisce il riquadro */
+    grid-row: 2;    /* seconda riga */
   }
 
   .timeline-top {
@@ -1013,7 +1110,7 @@ body {
   }
 
   .year-ticks {
-    margin-top: 5px;
+    margin-top: 8px;
     height: 18px;
     font-size: 10px;
   }
