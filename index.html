@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="it">
+  <!-- I valori scritti qui (7000, percentuali, ecc.) sono solo segnaposto: li sostituirà il JavaScript. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SATELLITI — Visualizzazione dei satelliti operativi">
+
+  <title>SATELLITI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="libraries/p5.min.js"></script>
+  <script src="libraries/p5.sound.min.js"></script>
+</head>
+
+
+
+<body>
+
+
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-symbol">*</span>SATELLITI</div>
+
+    <nav class="topnav">
+      <a href="index.html">HOMEPAGE</a>
+      <a href="#">ABOUT</a>
+      <a href="#">TEAM</a>
+    </nav>
+  </header>
+
+
+
+
+
+  
+
+
+  <main class="layout" id="mainLayout">
+
+    <section class="visual">
+
+      <!-- sinistra canvas e note in basso -->
+      <div class="visual-main">
+
+        <div class="visual-head">L’ARCHITETTURA DELLE ORBITE</div>
+
+        <div class="orbit-surface is-home" id="orbitSurface">
+
+          <!-- Legenda delle orbite-->
+          <div class="orbit-legend">
+            <div><b>HEO -</b><span>High Earth Orbit<br>oltre i 36.000 km</span></div>
+            <div><b>GEO -</b><span>Geostationary Earth<br>Orbit 35.786 km</span></div>
+            <div><b>MEO -</b><span>Medium Earth Orbit<br>2.000 - 35.789 km</span></div>
+            <div><b>LEO -</b><span>Low Earth Orbit<br>160 - 2.000 km</span></div>
+          </div>
+
+
+
+
+
+          <!-- Controlli della vista zoom su una singola orbita  -->
+          <div class="orbit-interaction" id="orbitInteraction" hidden>
+            <button class="orbit-back" id="orbitBack" type="button">← TORNA ALLE ORBITE</button>
+            <div class="orbit-active-label" id="orbitActiveLabel">LEO<span>Low Earth Orbit</span></div>
+
+            <div class="orbit-scroll-controls">
+              <div class="orbit-scroll-title">SCORRI LE ORBITE</div>
+              <div class="orbit-slider-frame">
+                <input type="range" id="orbitSlider" min="0" max="100" value="0">
+                <span class="orbit-hand">☝</span>
+              </div>
+              <div class="orbit-scroll-hint">Trascina lo slider<br>o il canvas</div>
+              <div class="orbit-scroll-progress" id="orbitScrollProgress">0%</div>
+            </div>
+          </div>
+
+
+
+
+
+          <!-- Tooltip per il satellite-->
+          <div class="orbit-tooltip" id="orbitTooltip" hidden></div>
+        </div>
+
+        <div class="visual-foot">
+          <span>1 PUNTO = 1 SATELLITE</span>
+          <span>VISTA SCHEMATICA, NON IN SCALA</span>
+        </div>
+      </div>
+
+
+      <!-- Colonna destra, grafici e filtri -->
+      <aside class="control-panel" id="Home-panels">
+
+        <!-- Contatore dei satelliti visualizzati -->
+        <div class="metric-block">
+          <span class="panel-kicker">SATELLITI VISUALIZZATI</span>
+          <span class="panel-metric" id="satelliteCount">----</span>
+        </div>
+
+        <!-- Riquadro unico con i tre filtri -->
+        <div class="panel-stack">
+
+          <!-- Filtro per categoria: barre orizzontali.
+               Le righe sono segnaposto: --v è la percentuale, --cat il colore. -->
+          <div class="panel-box" id="categoryBox">
+            <div class="panel-box-head">
+              <h3>FILTRA PER CATEGORIA:</h3>
+              <button class="info-icon" id="categoryInfo" type="button">i</button>
+            </div>
+
+            <div class="cat-chart" id="categoryChart">
+              <div class="cat-grid"></div>
+
+              <div class="cat-row" style="--cat: var(--cat-commerciale); --v: 80.4">
+                <span class="cat-name">Commerciale</span>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">80,4% (6.080)</span></div>
+              </div>
+              <div class="cat-row" style="--cat: var(--cat-governativo); --v: 7.4">
+                <span class="cat-name">Governativo</span>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">7,4% (550)</span></div>
+              </div>
+              <div class="cat-row" style="--cat: var(--cat-militare); --v: 6.1">
+                <span class="cat-name">Militare</span>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">6,1% (458)</span></div>
+              </div>
+              <div class="cat-row" style="--cat: var(--cat-civile); --v: 2.1">
+                <span class="cat-name">Civile</span>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">2,1% (160)</span></div>
+              </div>
+              <div class="cat-row" style="--cat: var(--cat-altro); --v: 4.0">
+                <span class="cat-name">Altro/ibrido</span>
+                <div class="cat-line"><span class="cat-bar"></span><span class="cat-value">4,0% (302)</span></div>
+              </div>
+
+              <!-- Scala numerica in fondo al grafico: ogni numero è posizionato con --x (in percentuale, 91% = 100) -->
+              <div class="cat-axis">
+                <span style="--x: 0%">0</span>
+                <span style="--x: 18.2%">20</span>
+                <span style="--x: 36.4%">40</span>
+                <span style="--x: 54.6%">60</span>
+                <span style="--x: 72.8%">80</span>
+                <span style="--x: 91%">100</span>
+              </div>
+           
+            </div>
+          </div>
+
+          <!-- Selezione dell'orbita: il pulsante attivo ha la classe is-active -->
+          <div class="panel-box" id="orbitBox">
+            <h3>SELEZIONA ORBITA:</h3>
+            <div class="orbit-button-grid" id="orbitButtons">
+              <div data-orbit="HEO"><strong>HEO</strong></div>
+              <div data-orbit="GEO"><strong>GEO</strong></div>
+              <div data-orbit="MEO"><strong>MEO</strong></div>
+              <div data-orbit="LEO"><strong>LEO</strong></div>
+              <!--Pulsante attivo di default: classe is-active  -->
+              <div data-orbit="ALL" class="orbit-button-all is-active"><strong>TUTTE</strong></div>
+            </div>
+          </div>
+
+          <!-- Filtro per area geografica: torta a sinistra ed elenco a destra -->
+          <div class="panel-box" id="geoBox">
+            <h3>FILTRA PER AREA GEOGRAFICA:</h3>
+            <div class="geo-body">
+
+              <!--  la torta è ancora un SEGNAPOSTO (da disegnare in sketch.js) -->
+              <div class="geo-chart" id="geoChart">
+                <div class="geo-pie-placeholder"></div>
+                <div class="geo-tooltip" id="geoTooltip" hidden>MULTINAZIONALI<br>1,4% - 107 satelliti</div>
+              </div>
+
+              <!-- Elenco delle aree: il colore del pallino (--dot) è lo stesso della fetta -->
+              <div class="country-list" id="countryList">
+                <div><i style="--dot: var(--area-usa)"></i><span>USA</span></div>
+                <div><i style="--dot: var(--area-europa)"></i><span>EUROPA</span></div>
+                <div><i style="--dot: var(--area-cina)"></i><span>CINA</span></div>
+                <div><i style="--dot: var(--area-russia)"></i><span>RUSSIA</span></div>
+                <div><i style="--dot: var(--area-multinazionali)"></i><span>MULTINAZIONALI</span></div>
+                <div><i style="--dot: var(--area-altro)"></i><span>ALTRO</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </section>
+
+
+    <!-- ==================================================
+         TIMELINE 
+         ================================================== -->
+    <section class="timeline">
+
+      <div class="range-wrap">
+        <!-- --progress è la parte colorata di giallo (100% = anno 2023) -->
+        <input type="range" id="yearSlider" min="1974" max="2023" step="1" value="2023" style="--progress: 100%">
+
+                <!-- Anni di riferimento: --tick è la posizione in percentuale (anno - 1974) / 49 -->
+        <div class="year-ticks">
+          <span style="--tick: 0%">1974</span>
+          <span style="--tick: 12.24%">1980</span>
+          <span style="--tick: 32.65%">1990</span>
+          <span style="--tick: 53.06%">2000</span>
+          <span style="--tick: 73.47%">2010</span>
+          <span style="--tick: 93.88%">2020</span>
+          <!-- Anno selezionato: sketch.js lo sposta sotto il pallino e ne aggiorna il numero -->
+          <span class="year-current" id="yearCurrent" style="--tick: 100%">2023</span>
+        </div>
+      </div>
+
+      <div class="timeline-top">
+        <div class="timeline-actions">
+          <button class="play-button" id="playButton" type="button"><span class="play-icon"></span>PLAY</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+
+
+
+
+
+
+
+
+  <script src="sketch.js"></script>
+
+</body>
+</html>
