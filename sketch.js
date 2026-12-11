@@ -349,8 +349,8 @@ async function setup() {
       classeOrbita: traduci(nomiClasseOrbita, data.getString(rowNumber, "Class of Orbit")),
       tipoOrbita: traduci(nomiTipoOrbita, data.getString(rowNumber, "Type of Orbit")),
 
-      //  Se la data manca "non reperibile" 
-      annoLancio: int(dataLancio.substring(0, 4)),
+      //  Prende i primi 4 numeri e li trasforma in anno valore numerico 
+      annoLancio: int(dataLancio.substring(0, 4)), 
     };
 
     // Dati per il disegno: categoria del punto e posizione casuale ma fissa (non cambia a ogni disegno).
@@ -765,7 +765,7 @@ function disegnaCategorie(x, y, w, h) {
 
   scrivi("FILTRA PER CATEGORIA:", sinistra, y + h * 0.0708, 13, palette.testo, LEFT, fontMono);
 
-  // Icona informativa: cerchio grigio scuro con la "i" (giallo con "i" scura al passaggio del mouse).
+  // Icona informativa
   zonaInfo = { x: x + w - 21, y: y + h * 0.0845, r: 10 };
   noStroke();
   if (hoverTipo == "info") {
@@ -792,8 +792,8 @@ function disegnaCategorie(x, y, w, h) {
   // Una riga per categoria: nome, barra e valore.
   for (let i = 0; i < categorieUtenti.length; i++) {
     let colore = colors[categorieUtenti[i]];
-    let yNome = y + h * (0.22 + 0.135 * i);
-    let yBarra = yNome + h * 0.06;
+    let yNome = y + h * (0.20 + 0.135 * i);
+    let yBarra = yNome + h * 0.05;
     let lunghezza = max(4, larghezzaGrafico * percentualiCategorie[i] / 100);
 
     // Il nome è bianco, diventa giallo al passaggio del mouse o quando la categoria è filtrata.
@@ -817,7 +817,7 @@ function disegnaCategorie(x, y, w, h) {
     scrivi(valore, sinistra + lunghezza + 6, yBarra, 10, colore, LEFT, fontMono);
   }
 
-  // Numeri dell'asse, stesso colore delle linee verticali e un po' più in basso.
+  // Numeri dell'asse
   for (let k = 0; k <= 5; k++) {
     let xNumero = sinistra + larghezzaGrafico * k / 5;
     let allineamento = CENTER;
@@ -847,9 +847,7 @@ function disegnaSelezioneOrbite(x, y, w, h) {
 
   zoneOrbite = [];
 
-  // Per ogni pulsante prima disegno il rettangolo (bordo e fondo), poi il testo:
-  // scrivi() cambia fill e stroke, quindi un rettangolo disegnato dopo il testo avrebbe il colore del testo e nessun bordo.
-
+  
   // HEO
   zoneOrbite.push({ x: bx, y: by, w: larghezzaBottone, h: bh });
   strokeWeight(1);
@@ -955,7 +953,6 @@ function disegnaAreaGeografica(x, y, w, h) {
     disegnaTorta(cx, cy, diametro);
   }
 
-  // Legenda: un pallino e il nome per ogni area, centrata in verticale sulla torta.
   // Larghezza fissa di riferimento: una riga con numeri a cinque cifre. Così la legenda non si muove quando cambiano i dati.
   textFont(fontMono);
   textSize(11);

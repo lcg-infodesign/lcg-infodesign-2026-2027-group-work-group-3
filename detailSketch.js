@@ -29,8 +29,6 @@ const colors = {
   "Altro / ibridi": "#75fafb"
 };
 
-// Contenitore HTML nel quale viene inserito il canvas di p5.js.
-const surface = document.getElementById("orbitSurface");
 
 
 /* ==================================================
@@ -139,7 +137,7 @@ let nomiPaesi = {
   'United Arab Emirates': 'Emirati Arabi Uniti',
 };
 
-// Traduce un valore del CSV usando una delle tabelle. Le parole non presenti in tabella restano com'erano.
+// Traduce un valore del CSV usando una delle tabelle
 function traduci(dizionario, testo) {
   if (dizionario[testo] != undefined) {
     return dizionario[testo];
@@ -167,16 +165,15 @@ function traduci(dizionario, testo) {
 
 async function setup() {
 
-  let canvas = createCanvas(surface.clientWidth, surface.clientHeight);
-
-  // Inserisco il canvas dentro orbitSurface e gli assegno il suo ID.
-  canvas.parent("orbitSurface");
-  canvas.id("orbitCanvas");
+  // Il canvas contiene tutta la pagina di dettaglio 
+  calcolaScalaPagina();
+  let canvas = createCanvas(larghezzaDesign * scalaPagina, altezzaDesign * scalaPagina);
+  canvas.id("detailCanvas");
+  canvas.class("detail-canvas");
 
   noLoop();
 
-  // Da attivare nel prossimo step, quando scriveremo gli eventi di mouse, slider e tastiera:
-  // attachInteractions(canvas.elt);
+  angleMode(DEGREES);
 
   //---------------------------------
   // CARICAMENTO DEL CSV E CREAZIONE DELL'ARRAY DI SATELLITI
@@ -198,7 +195,7 @@ async function setup() {
       classeOrbita: traduci(nomiClasseOrbita, data.getString(rowNumber, "Class of Orbit")),
       tipoOrbita: traduci(nomiTipoOrbita, data.getString(rowNumber, "Type of Orbit")),
 
-      //  Se la data manca "non reperibile" 
+      //  Prende i primi 4 numeri e li trasforma in anno valore numerico 
       annoLancio: int(dataLancio.substring(0, 4)),
     };
 
@@ -207,6 +204,7 @@ async function setup() {
 
   console.log("Satelliti caricati:", satellites.length);
 
-  // Carico anche i dati per i pannelli laterali (la funzione è in panels.js).
-  await caricaDatiPannelli();
+ 
 }
+
+
