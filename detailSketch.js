@@ -29,6 +29,13 @@ const colors = {
   "Altro / ibridi": "#75fafb"
 };
 
+// Illustrazioni SVG delle categorie
+let illustrazioneCommerciale;
+let illustrazioneGovernativo;
+let illustrazioneMilitare;
+let illustrazioneCivile;
+let illustrazioneAltro;
+
 
 
 /* ==================================================
@@ -164,7 +171,6 @@ function traduci(dizionario, testo) {
 
 /* ==================================================
    COLORI, FONT E MISURE DELLA PAGINA DI DETTAGLIO
-   (stessi valori della homepage, scritti qui perché le due pagine non condividono variabili)
    ================================================== */
 
 const palette = {
@@ -223,14 +229,14 @@ let coloreCategoria;
 let totale = 0;
 
 // Numeri calcolati sui dati
-let lanciPerAnno = [];       // satelliti lanciati in ogni anno, da annoMinimo a annoMassimo
-let numeroCategoria = 0;     // satelliti della stessa categoria
-let numeroScopo = 0;         // satelliti con lo stesso scopo
-let numeroContraente = 0;    // satelliti dello stesso contraente
-let numeroSito = 0;          // satelliti lanciati dallo stesso luogo
-let numeroVettore = 0;       // satelliti lanciati con lo stesso razzo
+let lanciPerAnno = []; // satelliti lanciati in ogni anno, da annoMinimo a annoMassimo
+let numeroCategoria = 0; // satelliti della stessa categoria
+let numeroScopo = 0; // satelliti con lo stesso scopo
+let numeroContraente = 0; // satelliti dello stesso contraente
+let numeroSito = 0; // satelliti lanciati dallo stesso luogo
+let numeroVettore = 0; // satelliti lanciati con lo stesso razzo
 let conteggiAree = [0, 0, 0, 0, 0, 0]; // satelliti per area geografica del contraente
-let areaContraente = 5;      // area geografica del contraente del satellite selezionato
+let areaContraente = 5; // area geografica del contraente del satellite selezionato
 
 // Classifiche: elenchi di {nome, numero} ordinati dal più grande al più piccolo
 let classificaSiti = [];
@@ -262,6 +268,17 @@ async function setup() {
   noLoop();
 
   angleMode(DEGREES);
+
+
+
+    // Caricamento delle illustrazioni: una per categoria
+  illustrazioneCommerciale = await loadImage("assets/commerciale.svg");
+  illustrazioneGovernativo = await loadImage("assets/governativo.svg");
+  illustrazioneMilitare = await loadImage("assets/militare.svg");
+  illustrazioneCivile = await loadImage("assets/civile.svg");
+  illustrazioneAltro = await loadImage("assets/altro.svg");
+
+
 
   //---------------------------------
   // CARICAMENTO DEL CSV E CREAZIONE DELL'ARRAY DI SATELLITI
@@ -681,11 +698,19 @@ function disegnaTitolo() {
   scrivi(nome, 72, 191, corpo, palette.testo, LEFT, fontDisplay);
 }
 
-// Segnaposto dell'illustrazione (arriverà l'SVG): rettangolo nel colore della categoria
+// Illustrazione del satellite
 function disegnaIllustrazione() {
-  noStroke();
-  fill(coloreCategoria);
-  rect(315, 285, 860, 525);
+  if (categoria == "Commerciale") {
+    image(illustrazioneCommerciale, 315, 285, 860, 525);
+  } else if (categoria == "Governativo") {
+    image(illustrazioneGovernativo, 315, 285, 860, 525);
+  } else if (categoria == "Militare") {
+    image(illustrazioneMilitare, 315, 285, 860, 525);
+  } else if (categoria == "Civile") {
+    image(illustrazioneCivile, 315, 285, 860, 525);
+  } else {
+    image(illustrazioneAltro, 315, 285, 860, 525);
+  }
 }
 
 

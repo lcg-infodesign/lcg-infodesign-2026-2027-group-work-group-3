@@ -170,12 +170,13 @@ const paesiEuropei = [
    Le zone sensibili vengono ricalcolate a ogni disegno e usate da mouseMoved().
    ================================================== */
 
-// Cosa c'è sotto il mouse: "" (niente), "satellite", "area", "orbita", "categoria", "info", "play" o "slider".
+// Cosa c'è sotto il mouse: "" (niente), "satellite", "area", "orbita", "categoria", "info", "infoAree", "play" o "slider".
 let hoverTipo = "";
 let hoverIndice = -1;
 
 // Zone sensibili del pannello e della timeline.
 let zonaInfo = { x: 0, y: 0, r: 10 };
+let zonaInfoAree = { x: 0, y: 0, r: 10 }; // icona informativa accanto alle aree geografiche
 let zoneCategorie = [];
 let zoneOrbite = [];
 let zoneLegenda = [];
@@ -934,6 +935,22 @@ function disegnaSelezioneOrbite(x, y, w, h) {
 function disegnaAreaGeografica(x, y, w, h) {
   scrivi("FILTRA PER AREA GEOGRAFICA:", x + 10, y + h * 0.0748, 13, palette.testo, LEFT, fontMono);
 
+  // Icona informativa delle aree: stessa grafica di quella delle categorie (cerchio grigio scuro, giallo al passaggio del mouse).
+  zonaInfoAree = { x: x + w - 21, y: y + h * 0.0748 + 4, r: 10 };
+  noStroke();
+  if (hoverTipo == "infoAree") {
+    fill(palette.giallo);
+  } else {
+    fill(palette.lineaSottile);
+  }
+  circle(zonaInfoAree.x, zonaInfoAree.y, 20);
+
+  if (hoverTipo == "infoAree") {
+    scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 14, palette.sfondo, CENTER, fontMono);
+  } else {
+    scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 14, palette.testo, CENTER, fontMono);
+  }
+
   let diametro = constrain(width * 0.15, 120, 130); 
   diametro = min(diametro, h * 0.64);
   let cx = x + 10 + diametro / 2;
@@ -1301,6 +1318,8 @@ function aggiornaHover() {
 
   if (dist(mouseX, mouseY, zonaInfo.x, zonaInfo.y) < zonaInfo.r) {
     tipo = "info";
+  } else if (dist(mouseX, mouseY, zonaInfoAree.x, zonaInfoAree.y) < zonaInfoAree.r) {
+    tipo = "infoAree";
   } else if (dentroZona(zonaPlay)) {
     tipo = "play";
   } else if (mouseX >= zonaSlider.x0 - 8 && mouseX <= zonaSlider.x1 + 8 && abs(mouseY - zonaSlider.y) < 12) {
@@ -1453,7 +1472,11 @@ function mousePressed() {
     console.log(newURL);
     window.location.href = newURL;
   } else if (hoverTipo == "info") {
-    window.location.href = "about.html";
+    // La "i" delle categorie porta alla spiegazione delle categorie nella pagina About.
+    window.location.href = "about.html#categorie";
+  } else if (hoverTipo == "infoAree") {
+    // La "i" delle aree geografiche porta alla spiegazione delle aree nella pagina About.
+    window.location.href = "about.html#aree-geografiche";
   }
 }
 

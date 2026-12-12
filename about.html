@@ -21,9 +21,309 @@
     </nav>
   </header>
 
+  <!-- ==================================================
+       PAGINA ABOUT
+       ================================================== -->
+  <main class="about">
+
+    <!-- Indice laterale: resta fisso sotto la topbar mentre si scorre la pagina -->
+    <aside class="about-index">
+      <p class="about-kicker">INDICE</p>
+
+      <p class="about-group">PROGETTO</p>
+      <nav>
+        <a href="#obiettivi">Obiettivi di conoscenza</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#info-rapide">Info rapide</a>
+        <a href="#metodo">Metodo</a>
+      </nav>
+
+      <p class="about-group">CLASSIFICAZIONE</p>
+      <nav>
+        <a href="#categorie">Categorie</a>
+        <a href="#aree-geografiche">Aree geografiche</a>
+      </nav>
+
+      <p class="about-group">GLOSSARIO DI DETTAGLIO</p>
+      <nav>
+        <a href="#messa-in-orbita">Messa in orbita</a>
+        <a href="#origine">Origine</a>
+        <a href="#missione">Missione</a>
+        <a href="#accordi">Accordi</a>
+        <a href="#traiettoria">Traiettoria</a>
+      </nav>
+    </aside>
+
+    <!-- Colonna dei contenuti -->
+    <div class="about-content">
+
+      <!-- Introduzione -->
+      <header class="about-intro">
+        <h1 class="about-heading">ABOUT</h1>
+        <p class="about-subheading">UCS SATELLITES DATABASE · GRUPPO 3</p>
+      </header>
 
 
+      <!--  PROGETTO  -->
+      <h2 class="about-group-title">PROGETTO</h2>
 
+      <!-- Obiettivi di conoscenza -->
+      <section class="about-section" id="obiettivi">
+        <h3 class="about-title"><span class="about-number">01</span>OBIETTIVI DI CONOSCENZA</h3>
+        <div class="about-box">
+          <h4 class="about-subtitle">ESPANSIONE DEL SISTEMA SATELLITARE</h4>
+          <ul class="about-list">
+            <li>Saper riconoscere che il numero di satelliti lanciati ogni anno è cresciuto molto nell’arco degli ultimi anni.</li>
+            <li>Saper riconoscere i paesi con il maggior numero di satelliti in orbita.</li>
+            <li>Saper riconoscere come la distribuzione dei satelliti sia cambiata nel tempo, passando da una prevalenza in orbita geostazionaria a una forte concentrazione in orbita bassa.</li>
+          </ul>
+
+          <h4 class="about-subtitle">SPECIFICHE</h4>
+          <ul class="about-list">
+            <li>Saper identificare la varietà degli scopi dei satelliti.</li>
+            <li>Saper riconoscere che la maggior parte dei satelliti lanciati oggi ha un uso commerciale.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Dataset -->
+      <section class="about-section" id="dataset">
+        <h3 class="about-title"><span class="about-number">02</span>DATASET</h3>
+        <div class="about-box">
+          <h4 class="about-subtitle">ORIGINE DEI DATI</h4>
+          <p>
+            Il dataset utilizzato è il UCS Satellite Database, un archivio pubblico curato e mantenuto dal Global Security Program della Union of Concerned Scientists (UCS), organizzazione scientifica indipendente con sede negli Stati Uniti. Il database nasce con l'obiettivo di offrire a ricercatori, analisti e pubblico un riferimento trasparente e verificabile sullo stato attuale della popolazione satellitare in orbita attorno alla Terra.
+          </p>
+
+          <h4 class="about-subtitle">MODALITÀ DI RACCOLTA</h4>
+          <p>
+            I dati vengono raccolti, verificati e aggiornati periodicamente dai ricercatori della UCS attraverso la consultazione incrociata di fonti aperte e pubblicamente accessibili. Tra queste rientrano i registri ufficiali dell'Ufficio delle Nazioni Unite per gli Affari dello Spazio Extra-atmosferico (UNOOSA), i cataloghi orbitali pubblici, le comunicazioni delle agenzie spaziali nazionali, i bilanci e i comunicati delle aziende aerospaziali, oltre alla letteratura tecnica e alla stampa specializzata di settore. Il dataset non include pertanto informazioni classificate, basandosi esclusivamente su documentazione aperta e verificabile.
+          </p>
+
+          <h4 class="about-subtitle">CONTENUTO DEL DATASET</h4>
+          <p>
+            Il database censisce esclusivamente i satelliti operativi attualmente in orbita terrestre (escludendo detriti spaziali, stadi di razzi esauriti e satelliti dismessi) e raccoglie fino a 28 parametri descrittivi per ciascun oggetto. Le informazioni includono i dati identificativi e amministrativi (nome ufficiale e alternativo, Paese di registrazione ONU, Paese e nome dell'operatore o proprietario), la classificazione funzionale (settore d'utenza e scopo principale), i parametri orbitali e fisici (classe e tipologia di orbita, perigeo, apogeo, inclinazione, periodo, massa al lancio e potenza) nonché i dettagli relativi alla costruzione e al lancio (costruttore, data, sito e vettore di lancio, durata operativa prevista).
+          </p>
+
+          <h4 class="about-subtitle">MODIFICHE AL DATASET</h4>
+          <p>
+            Il dataset originale è stato sottoposto a un processo di revisione e normalizzazione per migliorarne l'accuratezza, la coerenza e la leggibilità. In particolare, sono stati effettuati i seguenti interventi:
+          </p>
+          <ul class="about-list">
+            <li><strong class="about-term">Recupero dei dati mancanti:</strong> alcune informazioni assenti, come determinate date di lancio, sono state reperite online utilizzando i codici NORAD o COSPAR, identificativi univoci associati ai satelliti.</li>
+            <li><strong class="about-term">Completamento dei dati orbitali:</strong> alcuni valori mancanti relativi al tipo di orbita sono stati ricavati attraverso l'analisi e il calcolo delle altre informazioni disponibili.</li>
+            <li><strong class="about-term">Eliminazione dei duplicati:</strong> sono stati individuati e rimossi le celle ripetute.</li>
+            <li><strong class="about-term">Uniformazione delle date:</strong> tutte le date sono state convertite nel formato AAAA-MM-GG. Il formato originale MM/GG/AA poteva infatti generare ambiguità durante l'apertura dei dati con Excel nelle impostazioni italiane.</li>
+            <li><strong class="about-term">Correzione degli anni:</strong> sono stati verificati e corretti gli anni riportati in modo errato.</li>
+            <li><strong class="about-term">Correzione dei nomi:</strong> sono stati corretti refusi e uniformate le diverse grafie utilizzate per indicare lo stesso luogo, ad esempio Taiyan in Taiyuan e Vandeberg in Vandenberg.</li>
+            <li><strong class="about-term">Uniformazione dei valori numerici:</strong> è stata resa coerente la scrittura dei numeri, utilizzando il punto per separare le migliaia e la virgola per i decimali.</li>
+            <li><strong class="about-term">Pulizia del testo:</strong> sono stati eliminati gli spazi doppi e quelli non necessari, per rendere il file più ordinato e facilitarne la lettura e l'elaborazione da parte del programma JavaScript.</li>
+            <li><strong class="about-term">Implementazione della scritta “Non reperibile”:</strong> per tutte le celle vuote o con valori che non erano pertinenti alle informazioni che avrebbe dovuto riportare è stata inserita la dicitura “Non Reperibile”.</li>
+          </ul>
+          <p>
+            Questi interventi hanno permesso di ottenere un dataset più uniforme e affidabile, adatto alla visualizzazione e all'elaborazione dei dati all'interno del progetto.
+          </p>
+
+          <!-- Bottoni-->
+          <div class="about-buttons">
+            <a class="about-button" href="https://www.ucs.org/resources/satellite-database" target="_blank">LINK AL DATABASE</a>
+            <a class="about-button" href="assets/satelliti.csv" download>DOWNLOAD DATASET NORMALIZZATO</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info rapide -->
+      <section class="about-section" id="info-rapide">
+        <h3 class="about-title"><span class="about-number">03</span>INFO RAPIDE SUI SATELLITI</h3>
+        <div class="about-box">
+          <p>Include i lanci effettuati entro il 1° maggio 2023.</p>
+
+          <table class="about-table about-table-totale">
+            <tr><th>Numero totale di satelliti operativi</th><td>7.560</td></tr>
+          </table>
+
+          <!-- Tre tabelle affiancate  -->
+          <div class="about-tabelle">
+            <table class="about-table">
+              <caption>AREE GEOGRAFICHE INTERESSATE</caption>
+              <tr><th>Stati Uniti</th><td>5.184</td></tr>
+              <tr><th>Russia</th><td>181</td></tr>
+              <tr><th>Cina</th><td>628</td></tr>
+              <tr><th>Altro</th><td>1.572</td></tr>
+            </table>
+
+            <table class="about-table">
+              <caption>DISTRIBUZIONE TRA LE ORBITE</caption>
+              <tr><th>LEO</th><td>6.768</td></tr>
+              <tr><th>MEO</th><td>143</td></tr>
+              <tr><th>Ellittica</th><td>59</td></tr>
+              <tr><th>GEO</th><td>590</td></tr>
+            </table>
+
+            <table class="about-table">
+              <caption>DISTRIBUZIONE PER SCOPO</caption>
+              <tr><th>Civile</th><td>30</td></tr>
+              <tr><th>Commerciale</th><td>4.741</td></tr>
+              <tr><th>Governo</th><td>167</td></tr>
+              <tr><th>Militare</th><td>246</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metodo -->
+      <section class="about-section" id="metodo">
+        <h3 class="about-title"><span class="about-number">04</span>METODO</h3>
+        <div class="about-box">
+          <p>
+            Il progetto nasce dall'analisi esplorativa del UCS Satellite Database, con l'obiettivo di tradurre un archivio tecnico complesso in un sistema di visualizzazioni accessibili e leggibili. Nella fase preliminare di pulizia e strutturazione dei dati, sono state selezionate le dimensioni più rilevanti per raccontare l'ecosistema orbitale attuale quali: la distribuzione orbitale dei satelliti, gli scopi, le aree geografiche coinvolte, la distribuzione temporale dei lanci e le specifiche del singolo satellite nella pagina di dettaglio (messa in orbita, origine, missione, accordi e traiettoria). Le variabili strettamente tecniche o identificative (come i codici di catalogo o le fonti bibliografiche interne al foglio originale) sono state escluse dalle visualizzazioni per mantenere il focus sulla lettura d'insieme.
+          </p>
+          <p>Il racconto del sistema satellitare è articolato su due livelli di approfondimento:</p>
+
+          <!-- I due livelli sono raggiungibili dalle "i" della homepage e della pagina di dettaglio -->
+          <div class="about-level" id="visualizzazione-insieme">
+            <p><strong class="about-term">Visualizzazione d’insieme:</strong> offre una panoramica completa dell’intero ecosistema orbitale, consentendo di esplorare la distribuzione dei satelliti nelle diverse fasce orbitali e di filtrarli in base al settore d'impiego, all'area geografica e all'anno di lancio.</p>
+          </div>
+
+          <div class="about-level" id="visualizzazione-dettaglio">
+            <p><strong class="about-term">Visualizzazione di dettaglio:</strong> approfondisce le caratteristiche tecniche del singolo satellite selezionato anche rapportandole all’insieme, riportando informazioni quali data e luogo di lancio, razzo vettore, durata prevista, paese di registrazione e operatori, scopo e utilizzo, contraente e traiettoria orbitale.</p>
+          </div>
+
+          <p>
+            Per garantire un approccio scientificamente ed eticamente responsabile, le lacune e le incertezze presenti nel dataset vengono segnalate apertamente all'utente, evitando qualsiasi inferenza o stima non documentata dalla fonte originale.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ================= CLASSIFICAZIONE ================= -->
+      <h2 class="about-group-title">CLASSIFICAZIONE</h2>
+
+      <!-- Categorie: a sinistra di ogni paragrafo c'è una linea nel colore della categoria -->
+      <section class="about-section" id="categorie">
+        <h3 class="about-title"><span class="about-number">05</span>CATEGORIE</h3>
+        <div class="about-box">
+          <p>
+            Nel database della Union of Concerned Scientists, uno dei dati registrati per ciascun satellite è il settore di utilizzo principale. Per rendere più immediata la lettura e l'esplorazione delle grafiche interattive, le voci originali sono state organizzate in cinque categorie principali, raggruppando sotto un'unica etichetta i satelliti con destinazioni d'uso miste:
+          </p>
+
+          <p class="about-categoria about-categoria-commerciale"><strong class="about-term">Commerciale:</strong> Satelliti gestiti da aziende private per erogare servizi a pagamento o generare profitti, come telecomunicazioni, connettività internet, trasmissioni televisive e acquisizione di immagini commerciali della Terra.</p>
+          <p class="about-categoria about-categoria-governativo"><strong class="about-term">Governativo:</strong> Satelliti operati da enti pubblici, agenzie spaziali o istituzioni statali per finalità non militari, tra cui monitoraggio ambientale, meteorologia, gestione del territorio e supporto alle infrastrutture pubbliche.</p>
+          <p class="about-categoria about-categoria-militare"><strong class="about-term">Militare:</strong> Satelliti impiegati dalle forze armate o da dipartimenti della difesa per attività quali ricognizione, sorveglianza, comunicazioni sicure, navigazione tattica e allerta precoce.</p>
+          <p class="about-categoria about-categoria-civile"><strong class="about-term">Civile:</strong> Satelliti destinati principalmente alla ricerca scientifica, all'istruzione, alla sperimentazione tecnologica o ad attività amatoriali, spesso gestiti da università, istituti di ricerca e organizzazioni non profit.</p>
+          <p class="about-categoria about-categoria-altro"><strong class="about-term">Altro/ibridi:</strong> Categoria aggregata che riunisce i satelliti caratterizzati da una destinazione d'uso mista (ad esempio civile/commerciale o governativo/militare), condivisi tra più settori o impiegati per scopi duali.</p>
+        </div>
+      </section>
+
+      <!-- Aree geografiche -->
+      <section class="about-section" id="aree-geografiche">
+        <h3 class="about-title"><span class="about-number">06</span>AREE GEOGRAFICHE</h3>
+        <div class="about-box">
+          <p>
+            Un ulteriore aggregazione di dati è stata fatta per le aree geografiche. Poiché la grande maggioranza dei satelliti attivi fa capo a Stati Uniti, Cina, Russia ed Europa, le restanti nazioni e i consorzi internazionali sono stati aggregati rispettivamente nelle categorie “Altro” e “Multinazionali”. Questa scelta riduce la dispersione visiva dei dati e permette di confrontare in modo più chiaro il peso dei principali attori spaziali rispetto al resto del panorama globale.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ================= GLOSSARIO DELLA PAGINA DI DETTAGLIO ================= -->
+      <h2 class="about-group-title">GLOSSARIO DELLA PAGINA DI DETTAGLIO</h2>
+
+      <!-- Gli id di queste cinque sezioni sono quelli a cui puntano le "i" della pagina di dettaglio -->
+      <section class="about-section" id="messa-in-orbita">
+        <h3 class="about-title"><span class="about-number">07</span>MESSA IN ORBITA</h3>
+        <div class="about-box">
+          <dl class="about-defs">
+            <dt>Data di lancio</dt>
+            <dd>Giorno in cui il satellite è stato lanciato. L'istogramma accanto mostra quanti satelliti sono stati lanciati ogni anno, dal 1974 al 2023: il punto giallo indica l'anno del satellite selezionato.</dd>
+            <dt>Aspettativa di durata</dt>
+            <dd>Anni di funzionamento previsti per il satellite. Se il dato non è stato dichiarato compare “//” con la nota “Informazione non dichiarata”.</dd>
+            <dt>Luogo di lancio</dt>
+            <dd>Base da cui è partito il razzo. Ogni barra del grafico è un luogo di lancio, alta quanto il numero di satelliti lanciati da lì: quella gialla è il luogo del satellite selezionato.</dd>
+            <dt>Razzo vettore</dt>
+            <dd>Il razzo che ha portato il satellite in orbita. La barra mostra la quota di satelliti lanciati con lo stesso razzo sul totale, la classifica accanto lo confronta con gli altri razzi.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="about-section" id="origine">
+        <h3 class="about-title"><span class="about-number">08</span>ORIGINE</h3>
+        <div class="about-box">
+          <dl class="about-defs">
+            <dt>Paese di registrazione</dt>
+            <dd>Paese o organizzazione che ha registrato il satellite presso le Nazioni Unite (UNOOSA). “Non registrato” indica che nel registro non risulta.</dd>
+            <dt>Paese degli operatori</dt>
+            <dd>Paese di chi gestisce il satellite. Se gli operatori sono di più paesi vengono elencati tutti; “Multinazionale” indica un consorzio internazionale.</dd>
+            <dt>Operatori e proprietari</dt>
+            <dd>Nome dell'ente, dell'azienda o dell'agenzia che possiede o gestisce il satellite.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="about-section" id="missione">
+        <h3 class="about-title"><span class="about-number">09</span>MISSIONE</h3>
+        <div class="about-box">
+          <dl class="about-defs">
+            <dt>Scopo</dt>
+            <dd>Categoria del satellite, in base a chi lo utilizza (vedi la sezione Categorie). Sono indicati il numero di satelliti della stessa categoria e la loro percentuale sul totale.</dd>
+            <dt>Utilizzo</dt>
+            <dd>A cosa serve il satellite, cioè il suo scopo principale. Anche qui sono indicati il numero di satelliti con lo stesso utilizzo e la percentuale sul totale; la classifica mostra gli utilizzi più frequenti e dove si colloca quello del satellite selezionato.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="about-section" id="accordi">
+        <h3 class="about-title"><span class="about-number">10</span>ACCORDI</h3>
+        <div class="about-box">
+          <dl class="about-defs">
+            <dt>Contraente</dt>
+            <dd>Azienda o organizzazione che ha costruito il satellite. Ogni pallino giallo è un satellite dello stesso contraente (ne sono mostrati al massimo 96); il testo indica il numero totale.</dd>
+            <dt>Paese del contraente</dt>
+            <dd>Paese del costruttore. La barra divide tutti i satelliti per area geografica del contraente (vedi la sezione Aree geografiche) e il contorno giallo evidenzia l'area del satellite selezionato.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="about-section" id="traiettoria">
+        <h3 class="about-title"><span class="about-number">11</span>TRAIETTORIA</h3>
+        <div class="about-box">
+          <dl class="about-defs">
+            <dt>Orbita</dt>
+            <dd>Classe dell'orbita, cioè la fascia di quota in cui si muove il satellite. Nell'illustrazione l'orbita del satellite è gialla e il pallino è il satellite:</dd>
+            <dt>LEO</dt>
+            <dd>Low Earth Orbit, orbita bassa: da 160 a 2.000 km di quota.</dd>
+            <dt>MEO</dt>
+            <dd>Medium Earth Orbit, orbita media: da 2.000 a 35.786 km.</dd>
+            <dt>GEO</dt>
+            <dd>Geostationary Orbit, orbita geostazionaria: a 35.786 km il satellite resta sopra lo stesso punto della Terra.</dd>
+            <dt>HEO</dt>
+            <dd>Highly Elliptical Orbit, orbita ellittica: la quota cambia molto lungo il percorso.</dd>
+            <dt>Tipologia di orbita</dt>
+            <dd>Forma e inclinazione dell'orbita rispetto all'equatore:</dd>
+            <dt>Equatoriale</dt>
+            <dd>Orbita sopra l'equatore, con inclinazione vicina a 0°.</dd>
+            <dt>Polare</dt>
+            <dd>Orbita che passa sopra i poli, con inclinazione vicina a 90°.</dd>
+            <dt>Eliosincrona</dt>
+            <dd>Orbita quasi polare che passa sopra ogni punto della Terra sempre alla stessa ora solare locale.</dd>
+            <dt>Inclinata non polare</dt>
+            <dd>Orbita con un'inclinazione intermedia, né equatoriale né polare.</dd>
+            <dt>Molniya</dt>
+            <dd>Orbita molto ellittica e molto inclinata, pensata per restare a lungo sopra le alte latitudini.</dd>
+            <dt>Ellittica</dt>
+            <dd>Orbita a forma di ellisse allungata.</dd>
+            <dt>Profonda altamente eccentrica</dt>
+            <dd>Orbita ellittica molto allungata, che porta il satellite a grandissima distanza dalla Terra.</dd>
+            <dt>Retrograda</dt>
+            <dd>Orbita percorsa in senso contrario alla rotazione della Terra.</dd>
+            <dt>Cislunare</dt>
+            <dd>Orbita nello spazio tra la Terra e la Luna.</dd>
+          </dl>
+        </div>
+      </section>
+
+    </div>
+  </main>
 
 </body>
 </html>

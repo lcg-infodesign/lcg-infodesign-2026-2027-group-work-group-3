@@ -32,10 +32,10 @@
   --yellow: #f6e94f;  /* colore di evidenza (selezioni, anno, legenda) */
 
   /* Colori delle categorie  */
-  --cat-commerciale: #7efb4f;
-  --cat-governativo: #1435f3;
-  --cat-militare: #e93382;
-  --cat-civile: #793bdd;
+  --cat-commerciale: #7ae664;
+  --cat-governativo: #4b7beb;
+  --cat-militare: #ff6b89;
+  --cat-civile: #c47ef6;
   --cat-altro: #75fafb;
 
   /* Griglia di sfondo del canvas */
@@ -88,13 +88,16 @@ body {
   gap: 20px;
   padding: 0 16px 0 28px; /* a destra 16 px, come il pannello laterale */
   border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var( --sfondo);
+  z-index: 100;
 }
 
 /* Logo e nome del progetto. */
 .brand {
   font-family: var(--display);
-  font-size: 28px; /* ingrandito per dare più peso al logo */
-  letter-spacing: .04em;
+  font-size: 28px; 
 }
 
 .brand-symbol {
@@ -115,7 +118,6 @@ body {
   color: var(--ink);
   text-decoration: none;
   font-size: 15px; /* ingrandito per leggibilità */
-  letter-spacing: .04em;
 }
 
 .topnav a:hover {
@@ -137,4 +139,277 @@ body {
   display: block;
   flex: none;
   margin: 0 auto;
+}
+
+/* ==================================================
+   PAGINA ABOUT
+   ================================================== */
+
+/* Contenitore: indice a sinistra (240 px) e contenuti a destra */
+.about {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+/* Indice laterale: fisso sotto la topbar (56 px) con 24 px di margine, scorre da solo se è più alto dello schermo */
+.about-index {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.about-index a {
+  display: block;
+  padding: 5px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.about-index a:hover {
+  color: var(--yellow);
+  background: var(--line);
+}
+
+.about-kicker {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+/* Titoletto di gruppo nell'indice */
+.about-group {
+  margin: 16px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--soft-line);
+  font-size: 18px;
+}
+
+/* Colonna dei contenuti */
+.about-content {
+  min-width: 0;
+}
+
+/* Introduzione */
+.about-intro {
+  margin-bottom: 8px;
+}
+
+.about-heading {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 600;
+}
+
+.about-subheading {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Titolo di gruppo */
+.about-group-title {
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* Sezione raggiungibile da un link con il suo id  */
+.about-section {
+  margin-bottom: 24px;
+  scroll-margin-top: 80px;
+}
+
+.about-title {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.about-number {
+  margin-right: 14px;
+  color: var(--yellow);
+}
+
+/* Riquadro con il testo, come i riquadri del pannello */
+.about-box {
+  padding: 24px 12px;
+  background: var(--panel);
+  line-height: 1.6;
+}
+
+.about-box p {
+  max-width: 80ch;
+  margin: 0 0 6px;
+}
+
+.about-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Quando si arriva alla sezione da un link, il riquadro si evidenzia in giallo */
+.about-section:target .about-box {
+  border-color: var(--yellow);
+}
+
+/* Sottotitolo dentro un riquadro */
+.about-subtitle {
+  margin: 24px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--soft-line);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.about-subtitle:first-child {
+  margin-top: 0;
+}
+
+/* Parola in evidenza all'inizio di un paragrafo o di una voce */
+.about-term {
+  color: var(--yellow);
+  font-weight: 400;
+}
+
+/* Elenco puntato */
+.about-list {
+  max-width: 80ch;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-list li {
+  position: relative;
+  padding: 3px 0 3px 20px;
+}
+
+.about-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--yellow);
+}
+
+/* Bottoni (link al database e download) */
+.about-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.about-button {
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 16px;
+}
+
+.about-button:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+/* Tabelle delle info rapide */
+.about-tabelle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.about-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.about-table caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--yellow);
+}
+
+.about-table th,
+.about-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--soft-line);
+  font-weight: 400;
+}
+
+.about-table th {
+  text-align: left;
+}
+
+.about-table td {
+  text-align: right;
+}
+
+/* Tabella con la sola riga del totale */
+.about-table-totale {
+  margin-top: 8px;
+}
+
+.about-table-totale td {
+  color: var(--yellow);
+}
+
+/* Livelli del metodo: linea a sinistra, gialla se si arriva da un link */
+.about-level {
+  max-width: 80ch;
+  margin: 16px 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--line);
+  scroll-margin-top: 80px;
+}
+
+.about-level p {
+  margin: 0;
+}
+
+.about-level:target {
+  border-left-color: var(--yellow);
+}
+
+/* Paragrafo di una categoria: linea verticale a sinistra nel colore della categoria */
+.about-categoria {
+  padding-left: 18px;
+  border-left: 3px solid var(--line);
+}
+
+.about-categoria-commerciale { border-left-color: var(--cat-commerciale); }
+.about-categoria-governativo { border-left-color: var(--cat-governativo); }
+.about-categoria-militare { border-left-color: var(--cat-militare); }
+.about-categoria-civile { border-left-color: var(--cat-civile); }
+.about-categoria-altro { border-left-color: var(--cat-altro); }
+
+/* Elenco delle definizioni del glossario: termine a sinistra, spiegazione a destra */
+.about-defs {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.about-defs dt {
+  color: var(--yellow);
+}
+
+.about-defs dd {
+  margin: 0;
+  max-width: 70ch;
 }
