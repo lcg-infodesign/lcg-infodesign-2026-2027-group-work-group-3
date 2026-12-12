@@ -349,8 +349,8 @@ async function setup() {
       classeOrbita: traduci(nomiClasseOrbita, data.getString(rowNumber, "Class of Orbit")),
       tipoOrbita: traduci(nomiTipoOrbita, data.getString(rowNumber, "Type of Orbit")),
 
-      //  Prende i primi 4 numeri e li trasforma in anno valore numerico 
-      annoLancio: int(dataLancio.substring(0, 4)), 
+      //  Se la data manca "non reperibile" 
+      annoLancio: int(dataLancio.substring(0, 4)),
     };
 
     // Dati per il disegno: categoria del punto e posizione casuale ma fissa (non cambia a ogni disegno).
@@ -765,7 +765,7 @@ function disegnaCategorie(x, y, w, h) {
 
   scrivi("FILTRA PER CATEGORIA:", sinistra, y + h * 0.0708, 13, palette.testo, LEFT, fontMono);
 
-  // Icona informativa
+  // Icona informativa: cerchio grigio scuro con la "i" (giallo con "i" scura al passaggio del mouse).
   zonaInfo = { x: x + w - 21, y: y + h * 0.0845, r: 10 };
   noStroke();
   if (hoverTipo == "info") {
@@ -792,8 +792,8 @@ function disegnaCategorie(x, y, w, h) {
   // Una riga per categoria: nome, barra e valore.
   for (let i = 0; i < categorieUtenti.length; i++) {
     let colore = colors[categorieUtenti[i]];
-    let yNome = y + h * (0.20 + 0.135 * i);
-    let yBarra = yNome + h * 0.05;
+    let yNome = y + h * (0.22 + 0.135 * i);
+    let yBarra = yNome + h * 0.06;
     let lunghezza = max(4, larghezzaGrafico * percentualiCategorie[i] / 100);
 
     // Il nome è bianco, diventa giallo al passaggio del mouse o quando la categoria è filtrata.
@@ -832,7 +832,7 @@ function disegnaCategorie(x, y, w, h) {
 
 
 
-// Pulsanti delle orbite: se ne scelgo una, mostro solo quella. TUTTE mostra tutte le orbite.
+// Pulsanti delle orbite
 function disegnaSelezioneOrbite(x, y, w, h) {
 
   scrivi("SELEZIONA ORBITA:", x + 10, y + h * 0.22, 13, palette.testo, LEFT, fontMono);
@@ -847,7 +847,7 @@ function disegnaSelezioneOrbite(x, y, w, h) {
 
   zoneOrbite = [];
 
-  
+
   // HEO
   zoneOrbite.push({ x: bx, y: by, w: larghezzaBottone, h: bh });
   strokeWeight(1);
@@ -953,6 +953,7 @@ function disegnaAreaGeografica(x, y, w, h) {
     disegnaTorta(cx, cy, diametro);
   }
 
+  // Legenda: un pallino e il nome per ogni area, centrata in verticale sulla torta.
   // Larghezza fissa di riferimento: una riga con numeri a cinque cifre. Così la legenda non si muove quando cambiano i dati.
   textFont(fontMono);
   textSize(11);
@@ -1354,8 +1355,8 @@ function aggiornaHover() {
     }
   }
 
-  // Cursore a mano sugli elementi cliccabili.
-  if (tipo == "" || tipo == "satellite" || tipo == "terra") {
+  // Cursore a mano sugli elementi cliccabili (anche sui satelliti, che aprono la pagina di dettaglio).
+  if (tipo == "" || tipo == "terra") {
     cursor(ARROW);
   } else {
     cursor(HAND);
@@ -1430,7 +1431,7 @@ function mouseMoved() {
   }
 }
 
-// Click: PLAY, slider, pulsanti orbite, categorie e aree geografiche.
+// Click: PLAY, slider, pulsanti orbite, categorie, aree geografiche, satelliti (pagina di dettaglio) e icona informativa (pagina About).
 function mousePressed() {
   aggiornaHover();
 
@@ -1446,6 +1447,13 @@ function mousePressed() {
     cambiaFiltroCategoria(hoverIndice);
   } else if (hoverTipo == "area") {
     cambiaFiltroArea(hoverIndice);
+  } else if (hoverTipo == "satellite") {
+    // Apre la pagina di dettaglio passando il NORAD del satellite cliccato nell'URL (come per i Nobel).
+    let newURL = "detail.html?norad=" + encodeURIComponent(data.getString(satellites[hoverIndice].riga, "NORAD Number"));
+    console.log(newURL);
+    window.location.href = newURL;
+  } else if (hoverTipo == "info") {
+    window.location.href = "about.html";
   }
 }
 
