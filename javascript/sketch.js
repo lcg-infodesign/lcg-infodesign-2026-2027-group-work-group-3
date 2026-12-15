@@ -668,7 +668,7 @@ function disegnaPannello() {
   let stackY = pannelloY + altezzaContatore;
   let stackH = pannelloH - altezzaContatore;
   // Altezze dei tre blocchi: categorie 42%, orbite 12%, aree il resto.
-  let altezzaCategorie = stackH * 0.42;
+  let altezzaCategorie = stackH * 0.44;
   let altezzaOrbite = stackH * 0.12;
   let altezzaAree = stackH - altezzaCategorie - altezzaOrbite;
 
@@ -719,13 +719,13 @@ function disegnaCategorie(x, y, w, h) {
   strokeWeight(1);
   for (let k = 0; k <= 5; k++) {
     let xLinea = sinistra + larghezzaGrafico * k / 5;
-    line(xLinea + 0.5, y + h * 0.19, xLinea + 0.5, y + h * 0.89);
+    line(xLinea + 0.5, y + h * 0.17, xLinea + 0.5, y + h * 0.89);
   }
 
   // Una riga per categoria: nome, barra e valore.
   for (let i = 0; i < categorieUtenti.length; i++) {
     let colore = colors[categorieUtenti[i]];
-    let yNome = y + h * (0.22 + 0.135 * i);
+    let yNome = y + h * (0.2 + 0.14 * i);
     let yBarra = yNome + h * 0.06;
     let lunghezza = max(4, larghezzaGrafico * percentualiCategorie[i] / 100);
 
@@ -742,9 +742,10 @@ function disegnaCategorie(x, y, w, h) {
       scrivi(nomiBarre[i], sinistra, yNome, 12, palette.testo, LEFT, fontMono);
     }
 
-    noStroke();
+    nostroke();
     fill(colore);
     rect(sinistra, yBarra - 6, lunghezza, 12);
+    
 
     let valore = formattaPercentuale(percentualiCategorie[i]) + "% (" + formattaMigliaia(conteggiCategorie[i]) + ")";
     scrivi(valore, sinistra + lunghezza + 6, yBarra, 10, colore, LEFT, fontMono);
@@ -883,7 +884,7 @@ function disegnaAreaGeografica(x, y, w, h) {
     scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 15, palette.testo, CENTER, fontMono);
   }
 
-  let diametro = constrain(width * 0.15, 120, 130);
+  let diametro = constrain(w * 0.41, 120, 150);
   diametro = min(diametro, h * 0.64);
   let cx = x + 10 + diametro / 2;
   // Centro della torta
@@ -986,7 +987,7 @@ function disegnaTorta(cx, cy, diametro) {
 
       if (area == hoverIndice && gradi > 0) {
         noFill();
-        stroke(palette.testo);
+        stroke(palette.giallo);
         strokeWeight(2);
         arc(cx, cy, diametro, diametro, -90 + inizioFetta, -90 + inizioFetta + min(gradi, 359.99), PIE);
       }

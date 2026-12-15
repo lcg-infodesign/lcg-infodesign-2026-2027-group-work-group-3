@@ -176,7 +176,7 @@ let corpoOrbita = 9;
 // Misure che dipendono dal corpo dei testi e dalla larghezza della pagina
 let paddingRiquadro = 20; // margine interno dei riquadri, uguale sui quattro lati
 let distanzaTitoloRiquadro = 26; // dal titolo di una sezione al bordo superiore del suo riquadro
-let margineVerticalePagina = 30; // sopra il nome del satellite e sotto i riquadri bassi
+let margineVerticalePagina = 10; // sopra il nome del satellite e sotto i riquadri bassi
 let distanzaEtichettaValore = 20; // dal centro di un'etichetta al centro del suo valore
 let inizioValore = 14; // dal centro di un'etichetta al bordo alto del suo valore
 let altezzaBarra = 12; // barre orizzontali
@@ -490,14 +490,6 @@ function calcolaLayout() {
   // Altezza del canvas, sotto la navbar
   let altezzaCanvas = windowHeight - altezzaTopbar;
 
-  // Corpo dei testi
-  corpoTitolo = 50;
-  corpoIntestazione = 19;
-  corpoValore = 13;
-  corpoEtichetta = 11;
-  corpoPiccolo = 11;
-  corpoOrbita = 9;
-
   // Misure che seguono i testi
   paddingRiquadro = max(12, round(lPagina * 0.02));
   distanzaTitoloRiquadro = round(corpoIntestazione * 1.5);
@@ -505,10 +497,10 @@ function calcolaLayout() {
   inizioValore = distanzaEtichettaValore - round(corpoValore / 2);
   altezzaBarra =corpoPiccolo;
   diametroPunto = corpoPiccolo;
-  margineVerticalePagina = 14;
+  margineVerticalePagina = round(altezzaCanvas * 0.02);
 
   // Nome del satellite: il bordo alto delle lettere sta a margineVerticalePagina sotto la navbar.
-  yTitoloSatellite = margineVerticalePagina +corpoTitolo;
+  yTitoloSatellite = margineVerticalePagina + round(corpoTitolo * 0.36);
   yPulsanteIndietro = yTitoloSatellite + round(corpoTitolo * 0.75);
 
   // I titoli ORIGINE e MISSIONE stanno alla stessa altezza di TORNA INDIETRO, con il riquadro sotto
@@ -519,12 +511,12 @@ function calcolaLayout() {
   let spazioTraRighe = corpoIntestazione * 2 + distanzaTitoloRiquadro;
 
   // Bordo inferiore dei riquadri bassi: sotto resta lo stesso margine che c'è sopra il titolo
-  let yFondoRiquadriBassi = altezzaCanvas - margineVerticalePagina;
+  let yFondoRiquadriBassi = altezzaCanvas - margineVerticalePagina * 2;
   let spazioPerRiquadri = max(round(lPagina * 0.296), yFondoRiquadriBassi - yRigaAlta - spazioTraRighe);
 
   // I riquadri riempiono l'altezza che resta
-  hRigaAlta = round(spazioPerRiquadri * 0.5);
-  hRigaBassa = spazioPerRiquadri - hRigaAlta;
+  hRigaBassa = round(altezzaCanvas * 0.333);
+  hRigaAlta = spazioPerRiquadri - hRigaBassa;
 
 
 
@@ -832,28 +824,27 @@ function disegnaIllustrazione() {
   // Ogni categoria ha la sua illustrazione. Altezza massima, fattore sullo spazio e spostamento in verticale
   // cambiano da una categoria all'altra perché i disegni non occupano lo stesso spazio.
   let immagine = illustrazioneAltro;
-  let altezzaMassima = round(lPagina * 0.2);
-  let fattore = 0.94;
+  let fattore = 1;
   let spostamento = 0;
 
   if (categoria == "Governativo") {
     immagine = illustrazioneGovernativo;
-    altezzaMassima = round(lPagina * 0.2586);
-    fattore = 1.08;
+    fattore = 0.95;
     spostamento = -round(lPagina * 0.005);
   } else if (categoria == "Commerciale") {
     immagine = illustrazioneCommerciale;
-    altezzaMassima = round(lPagina * 0.2377);
-    fattore = 1.02;
+    fattore = 1.7;
     spostamento = -round(lPagina * 0.0033);
   } else if (categoria == "Militare") {
     immagine = illustrazioneMilitare;
+    fattore = 1.1;
   } else if (categoria == "Civile") {
     immagine = illustrazioneCivile;
+    fattore = 1.2;
   }
 
   // Le illustrazioni hanno tutte le proporzioni 860 : 525 e non escono dalla colonna
-  let hImg = min(altezzaMassima, spazioVerticale * fattore);
+  let hImg =  spazioVerticale * fattore;
   let wImg = hImg * (860 / 525);
   if (wImg > lColonnaA) {
     wImg = lColonnaA;
@@ -907,8 +898,8 @@ function disegnaMessaInOrbita() {
   // Istogramma dei lanci per anno, tra la data e l'aspettativa di durata
   let passo = larghezzaColonnaSx / lanciPerAnno.length;
   let massimo = max(lanciPerAnno);
-  let yBaseIstogramma = yEtichettaBassa - round(corpoValore * 3);
-  let altezzaMaxBarre = min(round(rh * 0.19), max(round(rh * 0.1), yBaseIstogramma - (yPrimaEtichetta + round(corpoValore * 2.5))));
+  let yBaseIstogramma = yUltimaRigaVettori - distanzaEtichettaValore - round(corpoValore * 3);
+  let altezzaMaxBarre = min(round(rh * 0.38), max(round(rh * 0.1), yBaseIstogramma - (yPrimaEtichetta + round(corpoValore * 2.5))));
 
   noStroke();
   fill(conTrasparenza(coloreCategoria, 110));
@@ -931,15 +922,15 @@ function disegnaMessaInOrbita() {
   scrivi(annoMassimo, xSinistra + larghezzaColonnaSx, yBaseIstogramma + round(corpoPiccolo * 1.3), corpoPiccolo, palette.testo, RIGHT, fontMono);
 
   // Aspettativa di durata: l'eventuale nota sta sul margine inferiore (yFondo)
-  etichetta("ASPETTATIVA DI DURATA", xSinistra, yEtichettaBassa);
+  etichetta("ASPETTATIVA DI DURATA", xSinistra, yUltimaRigaVettori - distanzaEtichettaValore);
   let durata = data.getString(selectedRow, "Expected Lifetime (yrs.)");
 
   if (durata == "non reperibile") {
-    scrivi("Informazione non dichiarata", xSinistra, yEtichettaBassa + distanzaEtichettaValore, corpoValore, palette.testo, LEFT, fontMono);
+    scrivi("Informazione non dichiarata", xSinistra, yUltimaRigaVettori, corpoValore, palette.testo, LEFT, fontMono);
   } else if (durata == "1") {
-    scrivi("1 anno", xSinistra, yEtichettaBassa + distanzaEtichettaValore, corpoValore, palette.testo, LEFT, fontMono);
+    scrivi("1 anno", xSinistra, yUltimaRigaVettori, corpoValore, palette.testo, LEFT, fontMono);
   } else {
-    scrivi(durata.replace(".", ",") + " anni", xSinistra, yEtichettaBassa + distanzaEtichettaValore, corpoValore, palette.testo, LEFT, fontMono);
+    scrivi(durata.replace(".", ",") + " anni", xSinistra, yUltimaRigaVettori, corpoValore, palette.testo, LEFT, fontMono);
   }
 
   // Colonna destra: Luogo di lancio e Razzo vettore, fino a xDestra
@@ -1059,7 +1050,7 @@ function disegnaMissione() {
   let yPrimaRigaScopi = yUltimaRigaScopi - 4 * passoScopi;
 
   // Dalla barra all'etichetta del blocco dopo: altezza della barra più lo spazio fino al centro dell'etichetta
-  let distanzaDopoBarra = altezzaBarra + round(corpoEtichetta * 1.5);
+  let distanzaDopoBarra = altezzaBarra + round(corpoEtichetta * 2.5);
 
   // Utilizzo: sta tra la barra dello scopo e la classifica, e la sua barra scende sotto il testo
   let yEtichettaUtilizzo = yBarraScopo + distanzaDopoBarra;

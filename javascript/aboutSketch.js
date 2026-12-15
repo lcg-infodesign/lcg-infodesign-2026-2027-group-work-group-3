@@ -5,32 +5,23 @@
 // Raccoglie tutti i link dell'indice che puntano a una sezione (es. href="#metodo")
 let linksIndice = document.querySelectorAll(".about-index a[href^='#']");
 
-// Associa ogni link alla sezione con lo stesso id e salva entrambi
-let vociIndice = [];
-
-for (let i = 0; i < linksIndice.length; i++) {
-  let sezione = document.getElementById(linksIndice[i].getAttribute("href").slice(1));
-
-  if (sezione) {
-    vociIndice.push({ link: linksIndice[i], sezione: sezione });
-  }
-}
-
 // Sceglie la sezione più in basso tra quelle già arrivate sotto la soglia
 function aggiornaIndice() {
   // All'inizio della pagina nessuna sezione ha ancora superato la soglia: parte dalla prima della lista
-  let attuale = vociIndice[0] || null;
+  let attuale = linksIndice[0];
 
-  for (let i = 0; i < vociIndice.length; i++) {
+  for (let i = 0; i < linksIndice.length; i++) {
+    let sezione = document.getElementById(linksIndice[i].getAttribute("href").slice(1));
+
     // 250 px: la sezione si accende prima di arrivare in cima alla finestra, sotto la topbar
-    if (vociIndice[i].sezione.getBoundingClientRect().top <= 250) {
-      attuale = vociIndice[i];
+    if (sezione.getBoundingClientRect().top <= 250) {
+      attuale = linksIndice[i];
     }
   }
 
   // Accende solo il link della sezione attuale e spegne gli altri
-  for (let i = 0; i < vociIndice.length; i++) {
-    vociIndice[i].link.classList.toggle("is-current", vociIndice[i] === attuale);
+  for (let i = 0; i < linksIndice.length; i++) {
+    linksIndice[i].classList.toggle("is-current", linksIndice[i] == attuale);
   }
 }
 
@@ -47,8 +38,8 @@ aggiornaIndice();
 let pulsanteIndietro = document.getElementById("tornaIndietro");
 
 pulsanteIndietro.addEventListener("click", function (evento) {
-  // Blocco il link e uso tornaIndietro() di zFunzioni.js: torna nella cronologia (così riapre la pagina con il satellite
-  // o i filtri della homepage) oppure, se la pagina è stata aperta direttamente, porta alla homepage
+  // Blocca il link e usa tornaIndietro() nella cronologia (così riapre la pagina con il satellite o i filtri 
+  // della homepage) oppure, se la pagina è stata aperta direttamente, porta alla homepage
   evento.preventDefault();
   tornaIndietro();
 });
