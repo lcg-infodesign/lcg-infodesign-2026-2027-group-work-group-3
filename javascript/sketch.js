@@ -742,10 +742,9 @@ function disegnaCategorie(x, y, w, h) {
       scrivi(nomiBarre[i], sinistra, yNome, 12, palette.testo, LEFT, fontMono);
     }
 
-    nostroke();
+    noStroke();
     fill(colore);
     rect(sinistra, yBarra - 6, lunghezza, 12);
-    
 
     let valore = formattaPercentuale(percentualiCategorie[i]) + "% (" + formattaMigliaia(conteggiCategorie[i]) + ")";
     scrivi(valore, sinistra + lunghezza + 6, yBarra, 10, colore, LEFT, fontMono);
@@ -987,7 +986,7 @@ function disegnaTorta(cx, cy, diametro) {
 
       if (area == hoverIndice && gradi > 0) {
         noFill();
-        stroke(palette.giallo);
+        stroke(palette.testo);
         strokeWeight(2);
         arc(cx, cy, diametro, diametro, -90 + inizioFetta, -90 + inizioFetta + min(gradi, 359.99), PIE);
       }
