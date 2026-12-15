@@ -8,51 +8,57 @@
   <title>ABOUT</title>
 
   <link rel="stylesheet" href="style.css">
+  <script src="javascript/zFunzioni.js"></script>
 </head>
 
 <body>
 
   <header class="topbar">
-    <div class="brand"><span class="brand-symbol">★</span>SATELLITI</div>
+    <div class="brand">SATELLITI</div>
 
     <nav class="topnav">
       <a href="index.html">HOMEPAGE</a>
+      <a href="about.html" class="is-active">ABOUT</a>
       <a href="team.html">TEAM</a>
     </nav>
   </header>
 
-  <!-- ==================================================
-       PAGINA ABOUT
-       ================================================== -->
   <main class="about">
 
-    <!-- Indice laterale: resta fisso sotto la topbar mentre si scorre la pagina -->
-    <aside class="about-index">
-      <p class="about-kicker">INDICE</p>
+    <!-- Colonna di sinistra -->
+    <div class="about-sidebar">
 
-      <p class="about-group">PROGETTO</p>
-      <nav>
-        <a href="#obiettivi">Obiettivi di conoscenza</a>
-        <a href="#dataset">Dataset</a>
-        <a href="#info-rapide">Info rapide</a>
-        <a href="#metodo">Metodo</a>
-      </nav>
+      <!-- Indice  -->
+      <aside class="about-index">
 
-      <p class="about-group">CLASSIFICAZIONE</p>
-      <nav>
-        <a href="#categorie">Categorie</a>
-        <a href="#aree-geografiche">Aree geografiche</a>
-      </nav>
+        <p class="about-group">PROGETTO</p>
+        <nav>
+          <a href="#obiettivi">Obiettivi di conoscenza</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#info-rapide">Info rapide</a>
+          <a href="#metodo">Metodo</a>
+        </nav>
 
-      <p class="about-group">GLOSSARIO DI DETTAGLIO</p>
-      <nav>
-        <a href="#messa-in-orbita">Messa in orbita</a>
-        <a href="#origine">Origine</a>
-        <a href="#missione">Missione</a>
-        <a href="#accordi">Accordi</a>
-        <a href="#traiettoria">Traiettoria</a>
-      </nav>
-    </aside>
+        <p class="about-group">CLASSIFICAZIONE</p>
+        <nav>
+          <a href="#categorie">Categorie</a>
+          <a href="#aree-geografiche">Aree geografiche</a>
+        </nav>
+
+        <p class="about-group">GLOSSARIO DI DETTAGLIO</p>
+        <nav>
+          <a href="#messa-in-orbita">Messa in orbita</a>
+          <a href="#origine">Origine</a>
+          <a href="#missione">Missione</a>
+          <a href="#accordi">Accordi</a>
+          <a href="#traiettoria">Traiettoria</a>
+        </nav>
+      </aside>
+
+      <!-- Pulsante torna indietro -->
+      <a class="about-back" id="tornaIndietro" href="index.html">← TORNA INDIETRO</a>
+
+    </div>
 
     <!-- Colonna dei contenuti -->
     <div class="about-content">
@@ -64,7 +70,7 @@
       </header>
 
 
-      <!--  PROGETTO  -->
+      <!-- ================= PROGETTO ================= -->
       <h2 class="about-group-title">PROGETTO</h2>
 
       <!-- Obiettivi di conoscenza -->
@@ -124,7 +130,7 @@
             Questi interventi hanno permesso di ottenere un dataset più uniforme e affidabile, adatto alla visualizzazione e all'elaborazione dei dati all'interno del progetto.
           </p>
 
-          <!-- Bottoni-->
+          <!-- Bottoni per il database e il download -->
           <div class="about-buttons">
             <a class="about-button" href="https://www.ucs.org/resources/satellite-database" target="_blank">LINK AL DATABASE</a>
             <a class="about-button" href="assets/satelliti.csv" download>DOWNLOAD DATASET NORMALIZZATO</a>
@@ -139,14 +145,14 @@
           <p>Include i lanci effettuati entro il 1° maggio 2023.</p>
 
           <table class="about-table about-table-totale">
-            <tr><th>Numero totale di satelliti operativi</th><td>7.560</td></tr>
+            <tr><th>Numero totale di satelliti operativi</th><td>7.553</td></tr>
           </table>
 
-          <!-- Tre tabelle affiancate  -->
+          <!-- Le tre tabelle affiancate -->
           <div class="about-tabelle">
             <table class="about-table">
               <caption>AREE GEOGRAFICHE INTERESSATE</caption>
-              <tr><th>Stati Uniti</th><td>5.184</td></tr>
+              <tr><th>Stati Uniti</th><td>5.158</td></tr>
               <tr><th>Russia</th><td>181</td></tr>
               <tr><th>Cina</th><td>628</td></tr>
               <tr><th>Altro</th><td>1.572</td></tr>
@@ -180,7 +186,6 @@
           </p>
           <p>Il racconto del sistema satellitare è articolato su due livelli di approfondimento:</p>
 
-          <!-- I due livelli sono raggiungibili dalle "i" della homepage e della pagina di dettaglio -->
           <div class="about-level" id="visualizzazione-insieme">
             <p><strong class="about-term">Visualizzazione d’insieme:</strong> offre una panoramica completa dell’intero ecosistema orbitale, consentendo di esplorare la distribuzione dei satelliti nelle diverse fasce orbitali e di filtrarli in base al settore d'impiego, all'area geografica e all'anno di lancio.</p>
           </div>
@@ -199,7 +204,7 @@
       <!-- ================= CLASSIFICAZIONE ================= -->
       <h2 class="about-group-title">CLASSIFICAZIONE</h2>
 
-      <!-- Categorie: a sinistra di ogni paragrafo c'è una linea nel colore della categoria -->
+      <!-- Categorie  -->
       <section class="about-section" id="categorie">
         <h3 class="about-title"><span class="about-number">05</span>CATEGORIE</h3>
         <div class="about-box">
@@ -229,7 +234,7 @@
       <!-- ================= GLOSSARIO DELLA PAGINA DI DETTAGLIO ================= -->
       <h2 class="about-group-title">GLOSSARIO DELLA PAGINA DI DETTAGLIO</h2>
 
-      <!-- Gli id di queste cinque sezioni sono quelli a cui puntano le "i" della pagina di dettaglio -->
+      <!-- Gli id di queste sezioni sono quelli a cui puntano le "i" della pagina di dettaglio -->
       <section class="about-section" id="messa-in-orbita">
         <h3 class="about-title"><span class="about-number">07</span>MESSA IN ORBITA</h3>
         <div class="about-box">
@@ -324,6 +329,8 @@
 
     </div>
   </main>
+
+  <script src="javascript/aboutSketch.js"></script>
 
 </body>
 </html>

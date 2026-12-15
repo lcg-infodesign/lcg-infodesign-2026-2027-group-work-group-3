@@ -1,3 +1,5 @@
+// Le funzioni usate anche dalle altre pagine (traduci, scrivi, conTrasparenza, formattaMigliaia, categoriaUtenti, areaGeografica) sono in zFunzioni.js.
+
 /* ==================================================
    DATI E VARIABILI GENERALI
    ================================================== */
@@ -6,21 +8,11 @@
 let satellites = [];
 let data;
 
-// Nomi estesi delle orbite
-const ORBIT_NAMES = {
-  HEO: "HIGHLY ELLIPTICAL",
-  GEO: "GEOSTATIONARY",
-  MEO: "MEDIUM EARTH",
-  LEO: "LOW EARTH"
-};
-
-
 // Stato della TIMELINE
 let playTimer = null;
 let drag = null;
 
-
-// Colori usati per distinguere le categorie 
+// Colori usati per distinguere le categorie
 const colors = {
   "Commerciale": "#7ae664",
   "Governativo": "#4b7beb",
@@ -33,7 +25,7 @@ const colors = {
    VARIABILI DEL CANVAS (orbite e punti)
    ================================================== */
 
-// CATEGORIE 
+// CATEGORIE
 const categorieUtenti = ["Commerciale", "Governativo", "Militare", "Civile", "Altro / ibridi"];
 
 // Colori p5 delle categorie
@@ -136,7 +128,7 @@ let timelineW = 0;
 
 
 /* ==================================================
-   DATI DEI PANNELLI 
+   DATI DEI PANNELLI
    ================================================== */
 
 // Conteggi e percentuali per categoria (stesso ordine di categorieUtenti)
@@ -155,14 +147,6 @@ const ordineTorta = [0, 1, 2, 3, 5, 4];
 
 let conteggiAree = [0, 0, 0, 0, 0, 0];
 let percentualiAree = [0, 0, 0, 0, 0, 0];
-
-// Paesi che rientrano nell'area EUROPA.
-const paesiEuropei = [
-  "Austria", "Belgio", "Bielorussia", "Bulgaria", "Danimarca", "Estonia", "Finlandia", "Francia",
-  "Germania", "Grecia", "Italia", "Lituania", "Lussemburgo", "Monaco", "Norvegia", "Paesi Bassi",
-  "Polonia", "Regno Unito", "Repubblica Ceca", "Slovenia", "Spagna", "Svezia", "Svizzera", "Ucraina",
-  "Ungheria", "ESA", "EUMETSAT", "EADS CASA Espacio",
-];
 
 
 /* ==================================================
@@ -197,7 +181,7 @@ let nomiUtenti = {
   'Civil': 'Civile',
 };
 
-// PURPOSE 
+// PURPOSE
 let nomiScopo = {
   'Communications': 'Comunicazioni',
   'Earth Observation': 'Osservazione della Terra',
@@ -291,28 +275,6 @@ let nomiPaesi = {
   'United Arab Emirates': 'Emirati Arabi Uniti',
 };
 
-// Traduce un valore del CSV usando una delle tabelle. 
-function traduci(dizionario, testo) {
-  if (dizionario[testo] != undefined) {
-    return dizionario[testo];
-  }
-
-  let parti = testo.split("/");
-  let tradotte = [];
-
-  for (let i = 0; i < parti.length; i++) {
-    let parte = parti[i].trim();
-
-    if (dizionario[parte] != undefined) {
-      tradotte.push(dizionario[parte]);
-    } else {
-      tradotte.push(parte);
-    }
-  }
-
-  return tradotte.join(" / ");
-}
-
 
 // ==================================================
 // CARICAMENTO DEL CSV
@@ -334,7 +296,7 @@ async function setup() {
   // Seme fisso: i punti hanno sempre le stesse posizioni a ogni apertura della pagina.
   randomSeed(1);
 
-  // Leggo ogni riga e salvo un oggetto per satellite con traduzione
+  // Legge ogni riga e salva un oggetto per satellite con traduzione
   for (let rowNumber = 0; rowNumber < data.getRowCount(); rowNumber++) {
     let dataLancio = data.getString(rowNumber, "Date of Launch");
 
@@ -350,7 +312,7 @@ async function setup() {
       classeOrbita: traduci(nomiClasseOrbita, data.getString(rowNumber, "Class of Orbit")),
       tipoOrbita: traduci(nomiTipoOrbita, data.getString(rowNumber, "Type of Orbit")),
 
-      //  Se la data manca "non reperibile" 
+      //  Se la data manca "non reperibile"
       annoLancio: int(dataLancio.substring(0, 4)),
     };
 
@@ -363,21 +325,29 @@ async function setup() {
   }
 
   console.log("Satelliti caricati:", satellites.length);
-  console.log("Senza anno di lancio:", satellites.filter(s => !s.annoLancio).length);
 
-  // Colori categoria.
+  // Conto i satelliti senza anno di lancio
+  let senzaAnno = 0;
+  for (let i = 0; i < satellites.length; i++) {
+    if (!satellites[i].annoLancio) {
+      senzaAnno += 1;
+    }
+  }
+  console.log("Senza anno di lancio:", senzaAnno);
+
+  // Colori categoria
   for (let i = 0; i < categorieUtenti.length; i++) {
     coloriPunti[categorieUtenti[i]] = color(colors[categorieUtenti[i]]);
   }
 
 
-  // Leggo la dimensione della finestra prima del primo disegno, quando il layout è già definitivo.
+  // Adatto il canvas alla finestra prima del primo disegno.
   resizeCanvas(windowWidth, windowHeight - altezzaTopbar);
 
-  // Se l'indirizzo contiene dei filtri (es. da un link condiviso), li applico prima del primo disegno.
+  // Se l'indirizzo contiene dei filtri (es. da un link condiviso), si applicano prima del primo disegno.
   leggiFiltriDaUrl();
 
-  // Calcolo i dati dei pannelli e disegno per la prima volta la pagina.
+  // Calcola i dati dei pannelli e disegna la pagina per la prima volta.
   aggiornaTimeline();
 }
 
@@ -407,7 +377,7 @@ function draw() {
 function calcolaLayout() {
 
   // A: riquadro delle orbite
-  let larghezzaPannello = constrain(width * 0.24, 340, 360); //constrain(valore, minimo, massimo);
+  let larghezzaPannello = constrain(width * 0.25, 340, 360); //constrain(valore, minimo, massimo);
 
   orbitaX = margineX;
   orbitaY = margineAlto;
@@ -431,23 +401,6 @@ function calcolaLayout() {
   timelineW = orbitaW;
 }
 
-// Scrive un testo. y è il centro della riga
-function scrivi(contenuto, x, y, dimensione, colore, allineamento, carattere) {
-  noStroke();
-  fill(colore);
-  textFont(carattere);
-  textSize(dimensione);
-  textAlign(allineamento, CENTER);
-  text(contenuto, x, y);
-}
-
-// Restituisce un colore uguale a quello dato ma più trasparente (trasparenza da 0 a 255).
-function conTrasparenza(colore, trasparenza) {
-  let c = color(colore);
-  c.setAlpha(trasparenza);
-  return c;
-}
-
 
 /* ==================================================
    A: RIQUADRO DELLA VISUALIZZAZIONE DELLE ORBITE
@@ -458,7 +411,7 @@ function disegnaBloccoOrbite() {
   noStroke();
   fill(palette.superficie);
   rect(superficieX, superficieY, superficieW, superficieH);
- 
+
 
   stroke(palette.griglia);
   strokeWeight(1);
@@ -476,7 +429,7 @@ function disegnaBloccoOrbite() {
   line(orbitaX, superficieY + 0.5, orbitaX + orbitaW, superficieY + 0.5);
   line(orbitaX, superficieY + superficieH + 0.5, orbitaX + orbitaW, superficieY + superficieH + 0.5);
 
-  // Titolo in alto e note in basso (13 px, leggibili).
+  // Titolo in alto e note in basso.
   scrivi("L’ARCHITETTURA DELLE ORBITE", orbitaX + 18, orbitaY + altezzaTestata / 2, 13, palette.testo, LEFT, fontMono);
 
   let yFooter = superficieY + superficieH + altezzaFooter / 2;
@@ -484,12 +437,11 @@ function disegnaBloccoOrbite() {
   scrivi("VISTA SCHEMATICA, NON IN SCALA", orbitaX + orbitaW - 18, yFooter, 13, palette.testo, RIGHT, fontMono);
 
   // Centro e raggi delle orbite, in base alla dimensione della superficie.
-  // Sposto il grafico verso destra di 70 px, così lascia spazio alla legenda.
+  // Sposta il grafico verso destra di 70 px, così lascia spazio alla legenda.
   let spostamentoGrafico = 70;
   centroX = superficieX + superficieW / 2 + spostamentoGrafico;
   centroY = superficieY + superficieH / 2;
-  raggioGeo = min(superficieW, superficieH) * 0.454;
-
+raggioGeo = min(superficieW, superficieH) * 0.454;
   disegnaOrbite();
   disegnaSatelliti();
   disegnaEtichetteOrbite();
@@ -508,7 +460,7 @@ function disegnaOrbite() {
   circle(centroX, centroY, raggioMeo * 2);
   circle(centroX, centroY, raggioLeo * 2);
 
-  // HEO, ellisse 
+  // HEO, ellisse
   push();
   translate(centroX, centroY);
   rotate(inclinazioneHeo);
@@ -517,7 +469,7 @@ function disegnaOrbite() {
   drawingContext.setLineDash([]);
   pop();
 
-  //Terra 
+  //Terra
   noStroke();
   fill(palette.testo);
   circle(centroX, centroY, 9);
@@ -569,7 +521,7 @@ function disegnaEtichetteOrbite() {
 
   for (let i = 0; i < etichette.length; i++) {
     let e = etichette[i];
-    // Testo bianco con un contorno scuro sottile: si legge bene e i satelliti si vedono tra le lettere.
+    // Testo con un contorno scuro
     textAlign(CENTER, CENTER);
     fill(palette.testo);
     stroke(palette.sfondo);
@@ -578,12 +530,8 @@ function disegnaEtichetteOrbite() {
     noStroke();
   }
 
-  // Passando sul pallino della Terra compare la scritta TERRA sopra di lui.
+  // Hover sulla Terra.
   if (hoverTipo == "terra") {
-    textSize(13);
-    let larghezza = textWidth("TERRA") + 12;
-
-    // Solo la scritta bianca, centrata sopra la Terra e più vicina a lei.
     scrivi("TERRA", centroX, centroY - 14, 13, palette.testo, CENTER, fontMono);
   }
 }
@@ -619,7 +567,6 @@ function disegnaLegendaOrbite() {
   scrivi("Orbita terrestre bassa", sinistra + 38, alto + passo * 3 + 7, 11, palette.testo, LEFT, fontMono);
   scrivi("160 - 2.000 km", sinistra + 38, alto + passo * 3 + 22, 11, palette.testo, LEFT, fontMono);
 }
-
 
 
 // Un satellite è visibile se è stato lanciato entro l'anno scelto e rispetta i filtri attivi.
@@ -693,22 +640,6 @@ function puntoEllisse(t, scarto) {
   };
 }
 
-// Categoria del punto: una sola categoria resta com'è, più categorie insieme (es. "Governativo / Militare") diventano "Altro / ibridi".
-function categoriaUtenti(utenti) {
-  if (utenti.includes("/")) {
-    return "Altro / ibridi";
-  }
-
-  return utenti;
-}
-
-
-// Scrive un numero con il punto delle migliaia
-function formattaMigliaia(numero) {
-  return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-
-
 
 /* ==================================================
    B: PANNELLO LATERALE
@@ -721,7 +652,7 @@ function disegnaPannello() {
   let corpoNumero = constrain(width * 0.08, 56, 120);
   corpoNumero = min(corpoNumero, altezzaContatore * 0.8);
 
-  // Titolo del contatore: stessa distanza dal bordo dei riquadri sotto (10 px), in alto.
+  // Titolo del contatore, a 10 px dal bordo come i riquadri sotto.
   let titoloY = pannelloY + 16;
   scrivi("SATELLITI VISUALIZZATI", pannelloX + 10, titoloY, 13, palette.testo, LEFT, fontMono);
 
@@ -737,7 +668,6 @@ function disegnaPannello() {
   let stackY = pannelloY + altezzaContatore;
   let stackH = pannelloH - altezzaContatore;
   // Altezze dei tre blocchi: categorie 42%, orbite 12%, aree il resto.
-  // Più altezza al blocco delle aree, per far stare le due righe di ogni voce.
   let altezzaCategorie = stackH * 0.42;
   let altezzaOrbite = stackH * 0.12;
   let altezzaAree = stackH - altezzaCategorie - altezzaOrbite;
@@ -754,35 +684,37 @@ function disegnaPannello() {
   disegnaAreaGeografica(pannelloX, stackY + altezzaCategorie + altezzaOrbite, pannelloW, altezzaAree);
 }
 
-// Grafico a barre orizzontali: una barra per categoria. Cliccando il nome di una categoria la filtro.
+// Grafico a barre orizzontali
 function disegnaCategorie(x, y, w, h) {
   let sinistra = x + 10;
   let larghezzaGrafico = w - 22 - 90; // lunghezza dell'asse 0-100
-  // Nomi delle categorie in maiuscolo.
+  // Nomi delle categorie in maiuscolo
   let nomiBarre = ["COMMERCIALE", "GOVERNATIVO", "MILITARE", "CIVILE", "ALTRO/IBRIDO"];
 
-  // Le zone dei nomi vengono ricalcolate a ogni disegno.
+  // Le zone dei nomi vengono ricalcolate a ogni disegno
   zoneCategorie = [];
 
   scrivi("FILTRA PER CATEGORIA:", sinistra, y + h * 0.0708, 13, palette.testo, LEFT, fontMono);
 
-  // Icona informativa: cerchio grigio scuro con la "i" (giallo con "i" scura al passaggio del mouse).
+  // Icona informativa categorie
   zonaInfo = { x: x + w - 21, y: y + h * 0.0845, r: 10 };
-  noStroke();
+  stroke(palette.testo);
+  strokeWeight(1);
   if (hoverTipo == "info") {
     fill(palette.giallo);
   } else {
     fill(palette.lineaSottile);
   }
-  circle(zonaInfo.x, zonaInfo.y, 20);
+  circle(zonaInfo.x, zonaInfo.y, 23);
+  noStroke();
 
   if (hoverTipo == "info") {
-    scrivi("i", zonaInfo.x, zonaInfo.y, 14, palette.sfondo, CENTER, fontMono);
+    scrivi("i", zonaInfo.x, zonaInfo.y, 15, palette.sfondo, CENTER, fontMono);
   } else {
-    scrivi("i", zonaInfo.x, zonaInfo.y, 14, palette.testo, CENTER, fontMono);
+    scrivi("i", zonaInfo.x, zonaInfo.y, 15, palette.testo, CENTER, fontMono);
   }
 
-  // Linee verticali ogni 20 (0, 20, 40, 60, 80, 100).
+  // Linee verticali ogni.
   stroke(conTrasparenza(palette.linea, 120));
   strokeWeight(1);
   for (let k = 0; k <= 5; k++) {
@@ -803,7 +735,7 @@ function disegnaCategorie(x, y, w, h) {
     // Zona cliccabile della riga: dal nome fino alla fine della barra.
     zoneCategorie.push({ x: sinistra - 4, y: yNome - 9, w: w - 18, h: yBarra - yNome + 17 });
 
-    // Nome della categoria 
+    // Nome della categoria
     if (attiva) {
       scrivi(nomiBarre[i], sinistra, yNome, 12, palette.giallo, LEFT, fontMono);
     } else {
@@ -830,7 +762,6 @@ function disegnaCategorie(x, y, w, h) {
     scrivi(k * 20, xNumero, y + h * 0.93, 12, conTrasparenza(palette.testo, 120), allineamento, fontMono);
   }
 }
-
 
 
 // Pulsanti delle orbite
@@ -930,31 +861,32 @@ function disegnaSelezioneOrbite(x, y, w, h) {
 }
 
 
-
 // Torta delle aree geografiche a sinistra con legenda a destra. Cliccando un'area la filtro.
 function disegnaAreaGeografica(x, y, w, h) {
   scrivi("FILTRA PER AREA GEOGRAFICA:", x + 10, y + h * 0.0748, 13, palette.testo, LEFT, fontMono);
 
-  // Icona informativa delle aree: stessa grafica di quella delle categorie (cerchio grigio scuro, giallo al passaggio del mouse).
+  // Icona informativa aree geografiche
   zonaInfoAree = { x: x + w - 21, y: y + h * 0.0748 + 4, r: 10 };
-  noStroke();
+  stroke(palette.testo);
+  strokeWeight(1);
   if (hoverTipo == "infoAree") {
     fill(palette.giallo);
   } else {
     fill(palette.lineaSottile);
   }
-  circle(zonaInfoAree.x, zonaInfoAree.y, 20);
+  circle(zonaInfoAree.x, zonaInfoAree.y, 23);
+  noStroke();
 
   if (hoverTipo == "infoAree") {
-    scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 14, palette.sfondo, CENTER, fontMono);
+    scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 15, palette.sfondo, CENTER, fontMono);
   } else {
-    scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 14, palette.testo, CENTER, fontMono);
+    scrivi("i", zonaInfoAree.x, zonaInfoAree.y, 15, palette.testo, CENTER, fontMono);
   }
 
-  let diametro = constrain(width * 0.15, 120, 130); 
+  let diametro = constrain(width * 0.15, 120, 130);
   diametro = min(diametro, h * 0.64);
   let cx = x + 10 + diametro / 2;
-  // Torta più in basso
+  // Centro della torta
   let cy = y + h * 0.56;
 
   zonaTorta = { x: cx, y: cy, r: diametro / 2 };
@@ -980,7 +912,7 @@ function disegnaAreaGeografica(x, y, w, h) {
   let colonnaMinima = x + 10 + diametro + 8;
   let colonna = max(colonnaMinima, x + w - 10 - 18 - larghezzaRiepilogo);
   // Due righe per voce: nome sopra, numero di satelliti e percentuale sotto.
-  // Passo di 36 px: più distanza tra una voce e la successiva.
+  // Distanza tra una voce e la successiva.
   let passo = 36;
   let primoY = cy - 97;
 
@@ -1019,7 +951,7 @@ function disegnaAreaGeografica(x, y, w, h) {
 function disegnaTorta(cx, cy, diametro) {
   let inizio = 0;
 
-  // Fette senza contorno: il contorno viene disegnato dopo, così le fette combaciano al centro.
+  // Fette senza contorno.
   noStroke();
   strokeWeight(1);
 
@@ -1108,11 +1040,10 @@ function disegnaTimeline() {
     stroke(palette.lineaChiara);
     strokeWeight(1);
     line(xTacca + 0.5, yRiga, xTacca + 0.5, yRiga + 6);
-    // Anni della timeline a 11 px (2 px in meno di prima).
     scrivi(anniTacche[i], xTacca, yRiga + 15, 11, palette.testo, allineamento, fontMono);
   }
 
-  // Anno selezionato in giallo, sotto il cursore 
+  // Anno selezionato in giallo, sotto il cursore
   scrivi(annoSelezionato, posizioneAnno, yRiga + 15, 11, palette.giallo, CENTER, fontMono);
 
   // Cursore: anello giallo con un punto al centro.
@@ -1164,7 +1095,7 @@ function disegnaTimeline() {
 
 
 /* ==================================================
-   TOOLTIP 
+   TOOLTIP
    ================================================== */
 
 function disegnaTooltip() {
@@ -1173,8 +1104,7 @@ function disegnaTooltip() {
   }
 }
 
-// Hover sul satellite: compare solo il nome
-// (padding 8x10, bordo --line, fondo --panel, testo 13px). CSS
+// Hover sul satellite: compare solo il nome, in un riquadro con lo stile del pannello.
 function disegnaTooltipSatellite() {
   let satellite = satellites[hoverIndice];
 
@@ -1215,14 +1145,6 @@ function disegnaTooltipSatellite() {
 }
 
 
-
-
-
-
-
-
-
-
 /* ==================================================
    STATISTICHE DEI PANNELLI
    ================================================== */
@@ -1232,7 +1154,7 @@ function calcolaStatistiche() {
   conteggiCategorie = [0, 0, 0, 0, 0];
   conteggiAree = [0, 0, 0, 0, 0, 0];
 
-  // Totali delle categorie (senza il filtro categoria) e delle aree (senza il filtro area): base per le percentuali.
+  // Totali delle categorie, base per le percentuali.
   let totaleCategorie = 0;
   let totaleAree = 0;
 
@@ -1244,7 +1166,7 @@ function calcolaStatistiche() {
       totaleVisibili += 1;
     }
 
-    // Per le barre delle categorie non conta il filtro categoria: così la barra non diventa 100%.
+    // Per le barre delle categorie non conta il filtro categoria.
     if (rispettaFiltri(satellite, "categoria")) {
       conteggiCategorie[categorieUtenti.indexOf(satellite.categoria)] += 1;
       totaleCategorie += 1;
@@ -1257,7 +1179,7 @@ function calcolaStatistiche() {
     }
   }
 
-  // Percentuali rispetto al totale 
+  // Percentuali rispetto al totale
   for (let i = 0; i < conteggiCategorie.length; i++) {
     percentualiCategorie[i] = 0;
 
@@ -1275,33 +1197,8 @@ function calcolaStatistiche() {
   }
 }
 
-// Area geografica di un satellite in base al paese dell'operatore. Restituisce la posizione in areeGeografiche.
-function areaGeografica(paese) {
-  // Più paesi insieme (es. "Francia / Germania") o paese "Multinazionale": MULTINAZIONALI.
-  if (paese.includes("/") || paese == "Multinazionale" || paese == "Internazionale") {
-    return 4;
-  }
 
-  if (paese == "USA") {
-    return 0;
-  }
-
-  if (paesiEuropei.includes(paese)) {
-    return 1;
-  }
-
-  if (paese == "Cina") {
-    return 2;
-  }
-
-  if (paese == "Russia") {
-    return 3;
-  }
-
-  return 5;
-}
-
-// Scrive una percentuale con la virgola (80.4 diventa 80,4).
+// Scrive una percentuale con la virgola.
 function formattaPercentuale(percentuale) {
   return percentuale.toFixed(1).replace(".", ",");
 }
@@ -1327,7 +1224,7 @@ function aggiornaHover() {
   }
 
   // Pallino della Terra al centro delle orbite (raggio di 10 px).
-  if (tipo == "" && dist(mouseX, mouseY, centroX, centroY) < 10) {
+  if (tipo == "" && sqrt((mouseX - centroX) * (mouseX - centroX) + (mouseY - centroY) * (mouseY - centroY)) < 10) {
     tipo = "terra";
   }
 
@@ -1529,14 +1426,6 @@ function cambiaFiltroOrbita(i) {
 }
 
 
-
-
-
-
-
-
-
-
 /* ==================================================
    TIMELINE E PULSANTE PLAY
    ================================================== */
@@ -1559,32 +1448,11 @@ function impostaAnno(anno) {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ==================================================
    FILTRI NELL'INDIRIZZO (URL)
    ================================================== */
 
-// Legge i filtri dall'indirizzo della pagina, se ci sono. Valori non validi vengono ignorati.
+// Legge i filtri dall'indirizzo della pagina, se ci sono. 
 function leggiFiltriDaUrl() {
   let parametri = new URLSearchParams(window.location.search);
 

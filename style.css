@@ -1,5 +1,6 @@
-/* FONT LOCALI */
-
+/* ==================================================
+   FONT LOCALI
+   ================================================== */
 
 /* Font usato per titoli, numeri grandi e pulsanti. */
 @font-face {
@@ -18,36 +19,24 @@
 }
 
 /* ==================================================
-   COLORI E IMPOSTAZIONI GENERALI - forse da cambiare
+   COLORI E IMPOSTAZIONI GENERALI
    ================================================== */
 
 :root {
-  --sfondo: #050a0a;  /* sfondo della pagina */
+  --sfondo: #050a0a; /* sfondo della pagina */
   --panel: #0a0c11; /* fondo di riquadri e pannelli laterali */
-  --surface: #0a0c11; /* fondo della superficie che contiene il canvas */
   --ink: #e2e9e8; /* colore del testo principale */
-  --line: #585d5c;  /* bordi e linee principali */
+  --line: #585d5c; /* bordi e linee principali */
   --line-chiara: #a8aaab; /* linea chiara a sinistra del contatore */
   --soft-line: #263233; /* linee sottili (griglia del grafico) */
-  --yellow: #f6e94f;  /* colore di evidenza (selezioni, anno, legenda) */
+  --yellow: #f6e94f; /* colore di evidenza (selezioni, anno, legenda) */
 
-  /* Colori delle categorie  */
+  /* Colori delle categorie */
   --cat-commerciale: #7ae664;
   --cat-governativo: #4b7beb;
   --cat-militare: #ff6b89;
   --cat-civile: #c47ef6;
   --cat-altro: #75fafb;
-
-  /* Griglia di sfondo del canvas */
-  --griglia: rgba(255, 255, 255, .04);
-
-  /* Colori delle aree geografiche (torta segnaposto e pallini dell'elenco) */
-  --area-usa: #333;
-  --area-europa: #555;
-  --area-cina: #777;
-  --area-russia: #9a9a9a;
-  --area-altro: #666;
-  --area-multinazionali: #bdbdbd;
 
   --mono: "IBM Plex Mono Locale", "IBM Plex Mono", monospace;
   --display: "Array Locale", "Array", Arial, sans-serif;
@@ -71,13 +60,13 @@ body {
   font-size: 15px;
 }
 
-/* Gli elementi con hidden devono rimanere completamente nascosti. */
+/* Gli elementi con l'attributo hidden restano completamente nascosti. */
 [hidden] {
   display: none;
 }
 
 /* ==================================================
-   BARRA SUPERIORE 
+   BARRA SUPERIORE
    ================================================== */
 
 .topbar {
@@ -90,20 +79,14 @@ body {
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
-  background: var( --sfondo);
+  background: var(--sfondo);
   z-index: 100;
 }
 
 /* Logo e nome del progetto. */
 .brand {
   font-family: var(--display);
-  font-size: 28px; 
-}
-
-.brand-symbol {
-  color: var(--yellow);
-  margin-right: 8px;
-  font-size: 20px; /* stella più piccola della scritta */
+  font-size: 28px;
 }
 
 /* Link a destra: HOMEPAGE, ABOUT, TEAM. */
@@ -117,10 +100,15 @@ body {
 .topnav a {
   color: var(--ink);
   text-decoration: none;
-  font-size: 15px; /* ingrandito per leggibilità */
+  font-size: 15px; 
 }
 
 .topnav a:hover {
+  color: var(--yellow);
+}
+
+/* La pagina in cui ci si trova ha il link giallo. */
+.topnav a.is-active {
   color: var(--yellow);
 }
 
@@ -145,8 +133,10 @@ body {
    PAGINA ABOUT
    ================================================== */
 
-/* Contenitore: indice a sinistra (240 px) e contenuti a destra */
+/* Contenitore: colonna sinistra (240 px) con indice e pulsante, colonna destra con i contenuti.
+   --rientro è il rientro del testo dentro i riquadri: titoli e numeri lo usano per allinearsi al testo. */
 .about {
+  --rientro: 12px;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   align-items: start;
@@ -156,15 +146,27 @@ body {
   padding: 32px 16px 64px;
 }
 
-/* Indice laterale: fisso sotto la topbar (56 px) con 24 px di margine, scorre da solo se è più alto dello schermo */
-.about-index {
+/* Colonna sinistra fissa: si trova sotto la topbar, allineata con il titolo ABOUT, e non scorre con il testo. */
+.about-sidebar {
+  grid-column: 1;
+  grid-row: 1;
   position: sticky;
-  top: 80px;
-  max-height: calc(100vh - 104px);
-  overflow-y: auto;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Riquadro dell'indice */
+.about-index {
   padding: 16px 18px;
   border: 1px solid var(--line);
   background: var(--panel);
+}
+
+/* Il primo titoletto dell'indice non ha spazio sopra, così il riquadro è allineato. */
+.about-index .about-group:first-of-type {
+  margin-top: 0;
 }
 
 .about-index a {
@@ -175,14 +177,35 @@ body {
   font-size: 14px;
 }
 
+/* Al passaggio del mouse il testo diventa giallo, senza sfondo. */
 .about-index a:hover {
   color: var(--yellow);
-  background: var(--line);
 }
 
-.about-kicker {
-  margin: 0 0 12px;
-  font-size: 24px;
+/* La sezione in cui si trova lo scroll ha il link giallo. */
+.about-index a.is-current {
+  color: var(--yellow);
+}
+
+/* Pulsante TORNA INDIETRO: sotto il riquadro dell'indice, senza riquadro, nel font monospazio. */
+.about-back {
+  display: block;
+  padding: 4px 0;
+  color: var(--line-chiara);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.about-back:hover {
+  color: var(--yellow);
+}
+
+/* Colonna dei contenuti: a destra della colonna fissa, scorre con la pagina. */
+.about-content {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
 }
 
 /* Titoletto di gruppo nell'indice */
@@ -193,18 +216,14 @@ body {
   font-size: 18px;
 }
 
-/* Colonna dei contenuti */
-.about-content {
-  min-width: 0;
-}
-
-/* Introduzione */
+/* Introduzione: il titolo ABOUT e il sottotitolo sono allineati al testo dei riquadri. */
 .about-intro {
   margin-bottom: 8px;
 }
 
 .about-heading {
   margin: 0 0 8px;
+  padding-left: var(--rientro);
   font-family: var(--display);
   font-size: 64px;
   font-weight: 600;
@@ -212,26 +231,30 @@ body {
 
 .about-subheading {
   margin: 0;
+  padding-left: var(--rientro);
   font-size: 15px;
 }
 
-/* Titolo di gruppo */
+/* Titolo di gruppo: il testo è allineato al rientro dei riquadri, la linea resta a tutta larghezza. */
 .about-group-title {
   margin: 40px 0 16px;
   padding-bottom: 8px;
+  padding-left: var(--rientro);
   border-bottom: 1px solid var(--line);
   font-size: 24px;
   font-weight: 400;
 }
 
-/* Sezione raggiungibile da un link con il suo id  */
+/* Sezione raggiungibile da un link con il suo id. */
 .about-section {
   margin-bottom: 24px;
   scroll-margin-top: 80px;
 }
 
+/* Titolo di sezione (01, 02...): il numero e il titolo sono allineati al testo dei riquadri. */
 .about-title {
   margin: 0 0 10px;
+  padding-left: var(--rientro);
   font-family: var(--display);
   font-size: 26px;
   font-weight: 600;
@@ -242,15 +265,15 @@ body {
   color: var(--yellow);
 }
 
-/* Riquadro con il testo, come i riquadri del pannello */
+/* Riquadro con il testo, come i riquadri del pannello: il rientro laterale è --rientro. */
 .about-box {
-  padding: 24px 12px;
+  padding: 24px var(--rientro);
   background: var(--panel);
   line-height: 1.6;
 }
 
+/* Il testo occupa tutta la larghezza del riquadro. */
 .about-box p {
-  max-width: 80ch;
   margin: 0 0 6px;
 }
 
@@ -258,7 +281,7 @@ body {
   margin-bottom: 0;
 }
 
-/* Quando si arriva alla sezione da un link, il riquadro si evidenzia in giallo */
+/* Quando si arriva alla sezione da un link, il riquadro si evidenzia in giallo. */
 .about-section:target .about-box {
   border-color: var(--yellow);
 }
@@ -276,15 +299,14 @@ body {
   margin-top: 0;
 }
 
-/* Parola in evidenza all'inizio di un paragrafo o di una voce */
+/* Parola in evidenza all'inizio di un paragrafo o di una voce. */
 .about-term {
   color: var(--yellow);
   font-weight: 400;
 }
 
-/* Elenco puntato */
+/* Elenco puntato: il testo occupa tutta la larghezza. */
 .about-list {
-  max-width: 80ch;
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
@@ -302,7 +324,7 @@ body {
   color: var(--yellow);
 }
 
-/* Bottoni (link al database e download) */
+/* Bottoni per il database e il download. */
 .about-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -359,7 +381,7 @@ body {
   text-align: right;
 }
 
-/* Tabella con la sola riga del totale */
+/* Tabella con la sola riga del totale. */
 .about-table-totale {
   margin-top: 8px;
 }
@@ -368,9 +390,8 @@ body {
   color: var(--yellow);
 }
 
-/* Livelli del metodo: linea a sinistra, gialla se si arriva da un link */
+/* Livelli del metodo: linea a sinistra, gialla se si arriva da un link. */
 .about-level {
-  max-width: 80ch;
   margin: 16px 0;
   padding-left: 18px;
   border-left: 3px solid var(--line);
@@ -385,7 +406,7 @@ body {
   border-left-color: var(--yellow);
 }
 
-/* Paragrafo di una categoria: linea verticale a sinistra nel colore della categoria */
+/* Paragrafo di una categoria: linea verticale a sinistra nel colore della categoria. */
 .about-categoria {
   padding-left: 18px;
   border-left: 3px solid var(--line);
@@ -397,7 +418,7 @@ body {
 .about-categoria-civile { border-left-color: var(--cat-civile); }
 .about-categoria-altro { border-left-color: var(--cat-altro); }
 
-/* Elenco delle definizioni del glossario: termine a sinistra, spiegazione a destra */
+/* Elenco delle definizioni del glossario: termine a sinistra, spiegazione a destra. */
 .about-defs {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -411,5 +432,4 @@ body {
 
 .about-defs dd {
   margin: 0;
-  max-width: 70ch;
 }

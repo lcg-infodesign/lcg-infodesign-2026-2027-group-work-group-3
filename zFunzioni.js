@@ -1,1 +1,0 @@
-// FUNZIONI COMUNI per entrambi i javascript
