@@ -721,6 +721,7 @@ function disegnaCategorie(x, y, w, h) {
     let xLinea = sinistra + larghezzaGrafico * k / 5;
     line(xLinea + 0.5, y + h * 0.17, xLinea + 0.5, y + h * 0.89);
   }
+  noStroke();
 
   // Una riga per categoria: nome, barra e valore.
   for (let i = 0; i < categorieUtenti.length; i++) {
@@ -745,6 +746,14 @@ function disegnaCategorie(x, y, w, h) {
     noStroke();
     fill(colore);
     rect(sinistra, yBarra - 6, lunghezza, 12);
+
+    if (hoverTipo == "categoria" && hoverIndice == i) {
+      noFill();
+      stroke(palette.giallo);
+      strokeWeight(1);
+      rect(sinistra + 0.5, yBarra - 5.5, lunghezza - 1, 11);
+      noStroke();
+    }
 
     let valore = formattaPercentuale(percentualiCategorie[i]) + "% (" + formattaMigliaia(conteggiCategorie[i]) + ")";
     scrivi(valore, sinistra + lunghezza + 6, yBarra, 10, colore, LEFT, fontMono);
@@ -893,7 +902,7 @@ function disegnaAreaGeografica(x, y, w, h) {
 
   if (totaleVisibili == 0) {
     noFill();
-    stroke(palette.linea);
+    stroke(palette.giallo);
     strokeWeight(1);
     circle(cx, cy, diametro);
     scrivi("NESSUN", cx, cy - 8, 12, palette.testo, CENTER, fontDisplay);
@@ -986,7 +995,7 @@ function disegnaTorta(cx, cy, diametro) {
 
       if (area == hoverIndice && gradi > 0) {
         noFill();
-        stroke(palette.testo);
+        stroke(palette.giallo);
         strokeWeight(2);
         arc(cx, cy, diametro, diametro, -90 + inizioFetta, -90 + inizioFetta + min(gradi, 359.99), PIE);
       }
@@ -1434,7 +1443,7 @@ function cambiaFiltroOrbita(i) {
 function annoDaMouse() {
   let frazione = constrain((mouseX - zonaSlider.x0) / (zonaSlider.x1 - zonaSlider.x0), 0, 1);
 
-  return round(lerp(annoMinimo, annoMassimo, frazione));
+  return round(lerp(annoMinimo, annoMassimo, frazione)); //calcola il punto intermedio tra i valori
 }
 
 // Cambia l'anno selezionato (solo se è diverso) e aggiorna la pagina.
